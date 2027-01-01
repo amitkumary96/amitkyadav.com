@@ -2,7 +2,7 @@
 
 **स्थिति • Phase 0 जारी है।** 1 जनवरी 2027 को सभी 12 product निर्णय स्वीकृत हुए। मौजूदा साइट Astro पर है। नई तकनीक का चुनाव hosting और वास्तविक फ़ोन के परीक्षण के बाद होगा।
 
-**अगला काम** — अलग test database और document root की उपलब्धता जाँचें। वास्तविक फ़ोन पर Gutenberg और वैकल्पिक editor से दो नमूने लिखकर देखें। Production में बदलाव की अनुमति नहीं है।
+**अगला काम** — staging के `editor-lab` में अलग database और PHP scope जाँचें। दो पोस्ट के साथ फ़ोन पर editor का परीक्षण बाकी है।
 
 ## स्वीकृत योजना
 
@@ -116,3 +116,9 @@ flowchart LR
 - **किया** — Phase 0 की hosting जाँच आगे बढ़ाई और Phase 4 में implementation से पहले local HTML preview व स्वीकृति जोड़ी।
 - **जाँच** — hPanel में settings पढ़ीं। नई installation, database creation, cron execution और deployment बाकी हैं। खाते की विस्तृत जानकारी repository से बाहर रखी गई है।
 - **अगला** — अलग test resources सत्यापित करें और फ़ोन पर कविता तथा फोटो वाले लेख की save, reopen और preview जाँच पूरी करें।
+
+### 2027-01-01 · `docs/website-progress` · `docs: record staging runtime checks and editor test scope`
+
+- **जाँच** — staging workflow की FTPS destination और hPanel site selector का मिलान किया। PHP में MySQLi, PDO MySQL, GD, Imagick, OpenSSL, cURL और ZIP उपलब्ध हैं। MySQL client से server version तय नहीं होता।
+- **निर्णय** — Auto Installer staging dashboard पर भी parent domain चुनता है। Wizard में स्पष्ट रूप से `staging.amitkyadav.com/editor-lab` और नया database चुना। PHP version का default बदलाव साझा configuration को प्रभावित कर सकता है। मौजूदा PHP और staging scope सत्यापित होने पर ही आगे बढ़ें।
+- **शेष** — Installation की पुष्टि, वास्तविक database और editor परीक्षण, scheduled jobs और outbound access की जाँच। अभी production या अन्य domain पर deployment अधिकृत नहीं है।
