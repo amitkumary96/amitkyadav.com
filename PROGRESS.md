@@ -2,7 +2,7 @@
 
 **स्थिति • Phase 0 जारी है।** 1 जनवरी 2027 को सभी 12 product निर्णय स्वीकृत हुए। मौजूदा साइट Astro पर है। नई तकनीक का चुनाव hosting और वास्तविक फ़ोन के परीक्षण के बाद होगा।
 
-**अगला काम** — Staging WordPress में Site Health, draft save/reopen, preview और फ़ोन पर usability की जाँच करें।
+**अगला काम** — दूसरे draft का preview, anonymous visibility, cron और वास्तविक फ़ोन पर editor अनुभव जाँचें।
 
 ## स्वीकृत योजना
 
@@ -128,3 +128,9 @@ flowchart LR
 - **किया** — Hostinger ने hyphen अस्वीकार किया। अंतिम path `staging.amitkyadav.com/editorlab/` है। WordPress को अलग subdirectory में नए database विकल्प और मौजूदा PHP 8.2 पर install किया।
 - **जाँच** — installation से पहले इस पते पर 404 था। बाद में WordPress home, login और REST index तीनों पर HTTP 200 मिला। staging का Astro homepage और पुराना CMS config भी HTTP 200 दे रहे हैं। Config में branch `staging` है।
 - **शेष** — server version, Site Health, authenticated editor और असली फ़ोन पर usability जाँचें। केवल installation से CMS का अंतिम चयन तय नहीं होता।
+
+### 2027-01-01 · `docs/website-progress` · `docs: verify WordPress health and Hindi draft round trip`
+
+- **जाँच** — Site Health में MariaDB 12.3.4, MySQLi, REST, HTTPS, loopback, HTTP requests और WordPress.org connectivity की पुष्टि हुई। एक scheduled event देर से था। धीमी प्रतिक्रिया और page cache की अनुपस्थिति एक critical finding है।
+- **बदलाव** — staging editorlab पर search indexing बंद की। HTML में noindex और nofollow मिले। यह access control नहीं है।
+- **Editor** — Gutenberg में दो अंतरों का हिंदी draft सहेजा। दोबारा खोलने और authenticated theme preview में चारों पंक्तियाँ मिलीं। दूसरे draft में staging image URL, caption और link सहेजे। दोनों unpublished हैं।
