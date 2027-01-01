@@ -2,14 +2,14 @@
 
 **स्थिति • Phase 1 जारी है।** अमित ने Gutenberg को मंज़ूरी दी। चुना हुआ architecture self-hosted WordPress, Gutenberg, custom theme और अलग publishing plugin है।
 
-**अगला काम** — केवल staging का backup, content inventory और अलग directory में restore का मिलान करें।
+**अगला काम** — editorlab के लिए अलग database और files का backup/restore सत्यापित करें। फिर disposable staging copy में import करके पुरानी URLs, media, series, RSS और MDX rendering का मिलान करें। वर्तमान दायरा केवल staging है।
 
 ## स्वीकृत योजना
 
 | चरण | प्राथमिकता | काम और पूरा होने की कसौटी |
 |---|---|---|
 | 0 • पूरा | P0 | Gutenberg स्वीकृत। फ़ोन के keyboard और gallery upload की regression जाँच Phase 2 में करें। |
-| 1 • जारी | P0 | Files, URLs, metadata, media और RSS की सूची, backup और isolated restore। Migration के बाद पुरानी links, series, audio और MDX blocks मिलाएँ। |
+| 1 • जारी | P0 | Astro source restore और URL inventory सत्यापित। WordPress content export पढ़ा गया। पूर्ण WordPress restore और migration rehearsal बाकी हैं। |
 | 2 • बाकी | P0 | आसान login, mobile editor, autosave/recovery, images, captions, gallery, video links, हिंदी और manual publishing |
 | 3 • बाकी | P0 | वास्तविक template में private preview, revisions, restore, schedule बदलना/रद्द करना और missed jobs की recovery |
 | 4A • बाकी | P0 | पहले sample content से local responsive HTML prototype दिखाएँ। मोबाइल और desktop पर homepage, swipe carousel, Technology, कविता, Stories, Life, About, footer और article preview देखें। Feedback के बाद अमित की स्वीकृति लें। |
@@ -82,7 +82,7 @@ flowchart LR
 | Hosting | WordPress 7.2 staging के अलग editorlab folder में स्थापित है। MariaDB 12.3.4, PHP 8.2.37, HTTPS, REST, loopback और WordPress.org connectivity सत्यापित हैं। PHP upgrade का scope और rollback Phase 1 में जाँचें। |
 | Gutenberg | [कविता](https://staging.amitkyadav.com/editorlab/wp-admin/post.php?post=5&action=edit) और [चित्र वाला लेख](https://staging.amitkyadav.com/editorlab/wp-admin/post.php?post=8&action=edit) draft में हैं। Block markup डालकर visual editor में जाँचा। Save, reopen, authenticated theme preview, हिंदी, line breaks, caption और link सफल। Image मौजूदा staging URL से ली। |
 | वैकल्पिक editor | [Quill demo](https://quilljs.com/) में 390 px emulation पर हिंदी की दो पंक्तियाँ दर्ज हुईं। पूरे demo editor की scroll width 346 और client width 299 px थी। अपने sample पर layout फिर जाँचें। Quill custom editor की library है, पूरा CMS बनाने का काम अलग होगा। |
-| फ़ोन पर acceptance | असली फ़ोन से keyboard, अपनी gallery की photo upload, autosave और preview की पुष्टि शेष है। Gutenberg का Mobile canvas इस परीक्षण का आंशिक संकेत है। MDX conversion और पुरानी media की जाँच Phase 1 में होगी। |
+| फ़ोन पर acceptance | Gutenberg स्वीकृत है। असली फ़ोन से keyboard, gallery upload, autosave और preview की regression जाँच Phase 2 में करें। |
 
 ## मौजूदा व्यवस्था
 
@@ -146,3 +146,19 @@ flowchart LR
 
 - **निर्णय** — Gutenberg स्वीकृत। स्वीकृति को वास्तविक फ़ोन पर सभी checks का प्रमाण नहीं माना गया है।
 - **दायरा** — Phase 1 में staging का मौजूदा Astro content और WordPress editorlab अलग-अलग जाँचें। Backup और restore artifacts को public repository से बाहर रखें।
+
+### 2027-01-01 · `docs/website-progress` · `docs: record staging backup, route inventory and restore checks`
+
+- **Snapshot** — staging commit `61f64bc748acdd860b1c994ea97b6546e233d901`। निजी archive `staging-backup-2027-01-01.zip` में source ZIP, WordPress WXR, inventory.json, rendered HTML, RSS, media और SHA256SUMS.txt हैं। Archive SHA-256 `AF182D8896E06EFEE8218EA6F4AC3A9D70E9F8622EC6C9E8D2E7501D0F11D77A`। दूसरे लैपटॉप पर restore के लिए निजी archive भी चाहिए।
+- **Restore** — अलग स्थानीय फ़ोल्डर में ZIP खोलकर 19 checksums और 79 source files को Git blobs से मिलाया। सभी सफल। यह file-level recovery है।
+- **Content** — आठों staging URL पर HTTP 200। हर लेख का title, canonical URL, भाषा, तारीख़ और draft/RSS membership जाँचे। 2 published और 6 draft। RSS में दोनों published कविताएँ मिलीं। सभी तीन chapters के series links, चार WebP variants, WAV और video embed reference जाँचे।
+- **WordPress** — WXR के 6 records में दो test post drafts हैं। कविता के line breaks और AI लेख के caption, source link व image reference जाँचे। WXR में attachment records नहीं मिले। यह database, credentials या installed plugins का पूरा backup नहीं है।
+- **सीमा** — snapshot केवल staging का है। इसे production content inventory की जगह उपयोग न करें। WordPress import, database restore और MDX से Gutenberg conversion की वास्तविक जाँच बाकी है।
+
+| मौजूदा staging path | स्थिति | migration में जाँच |
+|---|---|---|
+| `/poet/jo-soya-nahi/` और `/poet/rat-aur-tum/` | प्रकाशित | हिंदी, तारीख़ और RSS |
+| `/poet/chand-tare-todakar/` | ड्राफ्ट | स्थायी Roman slug |
+| `/poet/recitation-check/` | ड्राफ्ट | WAV और audio player |
+| `/engineer/component-reference/` | ड्राफ्ट | Callout, code, Figure, Gallery और Video |
+| `/story/fixture-series-part-1/`, `-2/`, `-3/` | ड्राफ्ट | तीनों chapters का क्रम और `/series/story/fixture-series/` |
