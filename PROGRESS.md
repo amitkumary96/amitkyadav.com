@@ -1,21 +1,87 @@
 # amitkyadav.com — योजना और प्रगति
 
-**लक्ष्य:** फ़ोन से आसानी से लिखना, हर पोस्ट को वेबसाइट के असली लेआउट में देखकर प्रकाशित करना, और बिना अतिरिक्त खर्च के AI-केंद्रित पर्सनल वेबसाइट चलाना।
+**स्थिति • Phase 0 जारी है।** 1 जनवरी 2027 को सभी 12 product निर्णय स्वीकृत हुए। मौजूदा साइट Astro पर है। नई तकनीक का चुनाव hosting और वास्तविक फ़ोन के परीक्षण के बाद होगा।
 
-**वर्तमान स्थिति:** मौजूदा व्यवस्था की समीक्षा पूरी है। नया CMS चुनना, redesign और automation अभी बाकी हैं।
-**अगला काम:** staging पर अलग से Pages CMS Free का मोबाइल परीक्षण। एक हिंदी कविता और फोटो वाली एक पोस्ट के साथ लिखना, ड्राफ्ट फिर खोलना और formatting जाँचना। अंतिम चुनाव अमित के फ़ोन पर परीक्षण के बाद होगा।
-**काम जारी रखने की जगह:** शुरुआती दस्तावेज़ `docs/website-progress` branch में है। नया सत्र शुरू करते समय सबसे हाल की pushed working branch पर यह फ़ाइल और नीचे की आखिरी प्रविष्टि पढ़ें।
+**अगला काम** — hPanel की सुविधाएँ और उपलब्ध संसाधन जाँचें। अलग test site पर अमित से फ़ोन पर दो नमूने लिखवाकर editor तय करें। इस चरण में production पर बदलाव या deployment की अनुमति नहीं है।
 
-## योजना
+## स्वीकृत योजना
 
-| चरण | स्थिति | पूरा कब माना जाएगा |
-| --- | --- | --- |
-| 1. मौजूदा publishing व्यवस्था समझना | पूरा | Production और staging के editor, branches और deploy का रास्ता पहचाना गया। |
-| 2. मोबाइल editor चुनना | बाकी | बिना token paste किए login हो। हिंदी keyboard, फोटो, caption, कविता के अंतरे और पुरानी MDX पोस्ट को दोबारा सेव करने का परीक्षण हो। |
-| 3. हर पोस्ट का preview और publish | बाकी | ड्राफ्ट public feed से बाहर रहे। फ़ोन पर उसी revision का Astro preview दिखे। बदलाव के बाद नया preview मिले। मंज़ूरी और सफल deploy के बाद live link मिले। Pages CMS Free में पूरा built-in live preview शामिल नहीं है। |
-| 4. हिंदी और English | बाकी | मूल भाषा और वैकल्पिक reviewed translation जुड़े हों। कविता का Roman Hindi विकल्प अलग पहचाना जाए। |
-| 5. Homepage और reading pages | बाकी | पहली स्क्रीन पर आज का AI Brief और अमित का परिचय हो। उसके बाद Personal और फिर QA को जगह मिले। About सीधे खुले। फ़ोन पर असली पोस्ट से जाँच हो। |
-| 6. रोज़ का AI Brief और Personal workflow | बाकी | चुने हुए स्रोतों की नई खबरें एक draft अंक में जुटें, दोहराए links हटें और review के बाद publish हो। Instagram का अपना caption और फोटो लेकर Personal पोस्ट बन सके। |
+| चरण | प्राथमिकता | काम और पूरा होने की कसौटी |
+|---|---|---|
+| 0 • जारी | P0 | Hosting audit, Gutenberg और दूसरे editor का मोबाइल परीक्षण, architecture का अंतिम निर्णय |
+| 1 • बाकी | P0 | Files, URLs, metadata, media और RSS की सूची, backup और isolated restore। Migration के बाद पुरानी links, series, audio और MDX blocks मिलाएँ। |
+| 2 • बाकी | P0 | आसान login, mobile editor, autosave/recovery, images, captions, gallery, video links, हिंदी और manual publishing |
+| 3 • बाकी | P0 | वास्तविक template में private preview, revisions, restore, schedule बदलना/रद्द करना और missed jobs की recovery |
+| 4 • बाकी | P0 | Responsive homepage, carousel, sections, About और footer का नया design |
+| 5 • बाकी | P0 | SEO, redirects, search, RSS, accessibility, performance, automated tests, backup और rollback rehearsal |
+| 6 • बाकी | P1 | Telegram bot से Publish Now, Review, Schedule, Regenerate और Reject। असफल या दोहरे अनुरोध का परीक्षण |
+| 7 • बाकी | P1 | अनुसंधान, स्रोत, duplicate जाँच, लेख का draft और Telegram notification |
+| 8 • बाकी | P2 | Readership के आधार पर सुझाया गया समय। समय के साथ reach मापें। |
+| 9 • बाकी | P2 | Email newsletter और आगे का विस्तार |
+
+## प्रस्तावित architecture
+
+**प्राथमिक विकल्प** — मौजूदा hosting पर self-hosted WordPress, Gutenberg, custom theme और अलग publishing plugin। WordPress के native posts, revisions, media और scheduling का उपयोग करें। Gutenberg का मोबाइल अनुभव और hosting सफल रहने पर ही Astro frontend बदलें। Astro + headless WordPress से मौजूदा templates बच सकते हैं, लेकिन preview और public build को sync करना पड़ेगा। Editor असफल हो तो custom mobile editor का परीक्षण करें। Budget मौजूदा hosting के ऊपर ₹0 है।
+
+### एक ही publishing system के दो रास्ते
+
+```mermaid
+flowchart TD
+  A["Mobile CMS"] --> B["Autosaved draft + media"]
+  B --> C["Private preview"]
+  C -->|Edit| B
+  C -->|Publish| P["Publishing plugin + WordPress core"]
+  C -->|Schedule| S["Approved revision + UTC time"]
+  F["Official feeds"] --> G["Research, deduplicate, generate, verify"]
+  G --> H["CMS draft with sources"]
+  H --> T["Telegram approval"]
+  T -->|Publish Now| P
+  T -->|Review in CMS| C
+  T -->|Schedule| S
+  T -->|Regenerate| G
+  T -->|Reject| X["Archive"]
+  S -->|Server cron| P
+  P --> D[("Production DB + media")]
+  D --> W["Theme, homepage, search, RSS"]
+  W --> L["Check live URL and confirm"]
+```
+
+- **Manual पहले।** मोबाइल से content type चुनें, text, फोटो, link, audio या video जोड़ें। असली layout देखें और publish करें। रोज़ की publishing में GitHub या staging खोलने की जरूरत नहीं होगी।
+- **Automation।** हर दिन अधिकतम एक मुख्य AI draft। पर्याप्त विश्वसनीय खबर न हो तो skip करें। Source URLs, तारीख़ और दावों का मिलान रखें। AI को केवल draft बनाने की अनुमति दें। अंतिम मंजूरी अमित देंगे। Publish Now स्वयं उस revision की मंजूरी है।
+- **Telegram।** सारांश, cover, sources और पाँच actions दिखाएँ। Review उसी draft के authenticated preview पर खुले। Schedule में preset और custom date/time रखें। Asia/Kolkata दिखाएँ और UTC में समय रखें। सुबह 7 बजे उदाहरण है। असली recommendation analytics मिलने के बाद आएगी।
+- **विश्वसनीयता।** Webhook secret और authorized Telegram user ID जाँचें। एक ही revision पर दो taps या retry से एक ही publish हो। Edit या regenerate होने पर पुरानी मंजूरी और schedule अमान्य हों। विफलता पर retry और सूचना दें। Live URL जाँचकर ही सफलता बताएँ। Bot या AI बंद होने पर भी manual flow काम करे।
+- **अलग जिम्मेदारियाँ।** Theme में presentation, plugin में publishing/API, automation में sources और model providers। PHP + MySQL/MariaDB, custom CSS/Tailwind, Python या Node.js, Telegram Bot API, Playwright और PHPUnit प्रस्तावित हैं। Ollama के लिए चालू मशीन चाहिए। Hosted inference free quota तक सीमित रखें। Secrets server पर रखें।
+
+### Code release और content की सुरक्षा
+
+```mermaid
+flowchart LR
+  A[Local] --> B[GitHub branch + PR]
+  B --> C[Automated checks]
+  C --> D[Staging with separate DB]
+  D --> E[Owner review]
+  E --> F[Deploy approved code]
+  F --> G[Smoke test or rollback]
+```
+
+नए setup में GitHub पर code, automation और documentation रहें। लेख और revisions production DB में, uploads media storage में रहें। दोनों का अलग backup और restore test हो। Staging database, test posts या uploads को production पर कॉपी न करें। हर release में tested commit और rollback version दर्ज करें।
+
+### Content और design
+
+- मुख्य navigation में Technology (AI Updates, Tools, QA और Tutorials), Poetry, Stories, Life और About। Footer में Contact, social links, RSS और Archive। नाम बदलने पर पुराने URLs सुरक्षित रखें।
+- Homepage पर latest AI lead, manual pin, फोटो और summary वाला swipe carousel, Personal और Poetry previews, QA, छोटा परिचय। CMS से navigation, featured posts, sections, About, social links और publishing settings बदल सकें।
+- Technology की default भाषा English और Poetry की हिंदी। Life/Stories में लेखक चुनें। हिंदी और English के editable versions अलग URLs से जुड़े हों। Roman Hindi का अलग विकल्प रहे। नई पोस्ट के उदाहरण `/technology/article-name/` और `/hi/technology/article-name/` हैं।
+- Life में अपना Instagram caption, फोटो, मूल video link और पूरा लेख। Poetry में stanza spacing और recitation, Stories में chapters, Technology में code और sources सुरक्षित रहें।
+
+## Phase 0 — जाँच और निर्णय
+
+| जाँच | परिणाम और शेष काम |
+|---|---|
+| वर्तमान deployment | GitHub workflows में Node 22 और FTPS मिले। Production `/public_html/` में और staging `/public_html/staging/` में है। Production workflow staging को exclude करता है। दोनों paths nested हैं। प्रयोग के लिए अलग document root और database की पुष्टि करें। |
+| Hosting | hPanel की account settings उपलब्ध नहीं हैं। [WordPress की सिफारिश](https://wordpress.org/requirements/) के अनुसार PHP 8.3+, MySQL 8.4+ या MariaDB 10.11+, HTTPS जाँचें। DB slots, disk, upload और memory limits, backup/restore, cron interval और outbound HTTPS भी जाँचें। [PHP info](https://www.hostinger.com/support/1583467-how-to-check-the-php-information-of-your-website-in-hostinger/) · [Cron](https://www.hostinger.com/support/1583465-how-to-set-up-a-cron-job-at-hostinger/) |
+| Gutenberg | [WordPress Playground](https://playground.wordpress.net/?url=%2Fwp-admin%2Fpost-new.php) में 390 px पर नया लेख, title, paragraph, Preview और Publish controls मिले। Automated input में focus editor body पर रहा और sample text की पुष्टि नहीं हुई। हिंदी typing का परिणाम अनिर्णीत है। |
+| वैकल्पिक editor | [Quill demo](https://quilljs.com/) में 390 px emulation पर हिंदी की दो पंक्तियाँ दर्ज हुईं। पूरे demo editor की scroll width 346 और client width 299 px थी। अपने sample पर layout फिर जाँचें। Quill custom editor की library है, पूरा CMS बनाने का काम अलग होगा। |
+| फ़ोन पर acceptance | दोनों में हिंदी कविता के दो अंतरे और फोटो, caption व source link वाला AI लेख आज़माएँ। Keyboard, autosave, बंद करके reopen, edit और preview जाँचें। पुराने MDX gallery/code और audio का conversion जाँचें। अमित की usability स्वीकृति और hosting जाँच के बाद ही विकल्प तय करें। |
 
 ## मौजूदा व्यवस्था
 
@@ -37,3 +103,9 @@
 - **किया:** Repository की समीक्षा, तय प्राथमिकताएँ और आगे के छह चरण एक जगह दर्ज किए। CMS परीक्षण और implementation बाकी हैं।
 - **जाँच:** दोनों live domains के homepage, admin और CMS config पढ़े गए। Production config ने `master` और staging ने `staging` लौटाया। समीक्षा के समय staging 11 commits पीछे थी। Editor में sign-in, upload या publish का परीक्षण बाकी है।
 - **अगला:** मोबाइल editor का परीक्षण। पहली जाँच यह होगी कि हिंदी कविता की पंक्तियाँ और फोटो वाली पोस्ट के पैराग्राफ सेव करने के बाद सही बने रहते हैं।
+
+### 2027-01-01 · `docs/website-progress` · `docs: record approved publishing architecture and start phase 0`
+
+- **किया** — 12 स्वीकृत निर्णय, दो publishing flows, अलग code release, Phase 0–9 और migration की कसौटियाँ दर्ज कीं। ऊपर का नया roadmap शुरुआती छह चरणों की जगह लागू है।
+- **जाँच** — दोनों deploy workflows देखे और isolated browser demos पर शुरुआती परीक्षण किया। परिणाम Phase 0 तालिका में हैं।
+- **अगला** — hPanel के plan और resources की पुष्टि, वास्तविक मोबाइल पर editor परीक्षण और तकनीक का अंतिम चयन।
