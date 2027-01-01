@@ -1,14 +1,14 @@
 # amitkyadav.com — योजना और प्रगति
 
-**स्थिति • Phase 0 जारी है।** 1 जनवरी 2027 को सभी 12 product निर्णय स्वीकृत हुए। मौजूदा साइट Astro पर है। नई तकनीक का चुनाव hosting और वास्तविक फ़ोन के परीक्षण के बाद होगा।
+**स्थिति • Phase 0 — फ़ोन पर अंतिम स्वीकृति बाकी है।** Hosting और Gutenberg की तकनीकी जाँच पूरी हुई। प्रस्तावित चुनाव self-hosted WordPress + Gutenberg + custom theme + publishing plugin है। मौजूदा Astro साइट अभी सक्रिय है।
 
-**अगला काम** — दूसरे draft का preview, anonymous visibility, cron और वास्तविक फ़ोन पर editor अनुभव जाँचें।
+**अगला काम** — अमित अपने फ़ोन पर नीचे के दोनों draft खोलकर हिंदी keyboard, gallery upload, autosave, reopen और preview जाँचें। सहज होने पर editor की स्वीकृति दर्ज करें। फिर Phase 1 में backup और isolated restore की जाँच करें। दायरा केवल staging है।
 
 ## स्वीकृत योजना
 
 | चरण | प्राथमिकता | काम और पूरा होने की कसौटी |
 |---|---|---|
-| 0 • जारी | P0 | Hosting audit, Gutenberg और दूसरे editor का मोबाइल परीक्षण, architecture का अंतिम निर्णय |
+| 0 • फ़ोन पर स्वीकृति बाकी | P0 | Hosting और staging proof of concept सफल। Gutenberg प्राथमिक विकल्प है। Quill के लिए अलग CMS integration लगेगा। |
 | 1 • बाकी | P0 | Files, URLs, metadata, media और RSS की सूची, backup और isolated restore। Migration के बाद पुरानी links, series, audio और MDX blocks मिलाएँ। |
 | 2 • बाकी | P0 | आसान login, mobile editor, autosave/recovery, images, captions, gallery, video links, हिंदी और manual publishing |
 | 3 • बाकी | P0 | वास्तविक template में private preview, revisions, restore, schedule बदलना/रद्द करना और missed jobs की recovery |
@@ -79,10 +79,10 @@ flowchart LR
 | जाँच | परिणाम और शेष काम |
 |---|---|
 | वर्तमान deployment | GitHub workflows में Node 22 और FTPS मिले। Production `/public_html/` में और staging `/public_html/staging/` में है। Production workflow staging को exclude करता है। दोनों paths nested हैं। प्रयोग के लिए अलग document root और database की पुष्टि करें। |
-| Hosting • आंशिक पुष्टि | hPanel में personal site और staging की पहचान, plan capacity, PHP options, weekly backups, MySQL, Add database और Cron Jobs के minute विकल्प देखे। अलग DB slot, DB engine version, test root isolation, outbound HTTPS, cron execution और restore अभी सत्यापित करने हैं। [WordPress requirements](https://wordpress.org/requirements/) के साथ तुलना करें। PHP version का बदलाव केवल अलग test environment में जाँच के बाद विचार करें। |
-| Gutenberg | [WordPress Playground](https://playground.wordpress.net/?url=%2Fwp-admin%2Fpost-new.php) में 390 px पर नया लेख, title, paragraph, Preview और Publish controls मिले। Automated input में focus editor body पर रहा और sample text की पुष्टि नहीं हुई। हिंदी typing का परिणाम अनिर्णीत है। |
+| Hosting | WordPress 7.2 staging के अलग editorlab folder में स्थापित है। MariaDB 12.3.4, PHP 8.2.37, HTTPS, REST, loopback और WordPress.org connectivity सत्यापित हैं। PHP upgrade का scope और rollback Phase 1 में जाँचें। |
+| Gutenberg | [कविता](https://staging.amitkyadav.com/editorlab/wp-admin/post.php?post=5&action=edit) और [चित्र वाला लेख](https://staging.amitkyadav.com/editorlab/wp-admin/post.php?post=8&action=edit) draft में हैं। Block markup डालकर visual editor में जाँचा। Save, reopen, authenticated theme preview, हिंदी, line breaks, caption और link सफल। Image मौजूदा staging URL से ली। |
 | वैकल्पिक editor | [Quill demo](https://quilljs.com/) में 390 px emulation पर हिंदी की दो पंक्तियाँ दर्ज हुईं। पूरे demo editor की scroll width 346 और client width 299 px थी। अपने sample पर layout फिर जाँचें। Quill custom editor की library है, पूरा CMS बनाने का काम अलग होगा। |
-| फ़ोन पर acceptance | दोनों में हिंदी कविता के दो अंतरे और फोटो, caption व source link वाला AI लेख आज़माएँ। Keyboard, autosave, बंद करके reopen, edit और preview जाँचें। पुराने MDX gallery/code और audio का conversion जाँचें। अमित की usability स्वीकृति और hosting जाँच के बाद ही विकल्प तय करें। |
+| फ़ोन पर acceptance | असली फ़ोन से keyboard, अपनी gallery की photo upload, autosave और preview की पुष्टि शेष है। Gutenberg का Mobile canvas इस परीक्षण का आंशिक संकेत है। MDX conversion और पुरानी media की जाँच Phase 1 में होगी। |
 
 ## मौजूदा व्यवस्था
 
@@ -134,3 +134,10 @@ flowchart LR
 - **जाँच** — Site Health में MariaDB 12.3.4, MySQLi, REST, HTTPS, loopback, HTTP requests और WordPress.org connectivity की पुष्टि हुई। एक scheduled event देर से था। धीमी प्रतिक्रिया और page cache की अनुपस्थिति एक critical finding है।
 - **बदलाव** — staging editorlab पर search indexing बंद की। HTML में noindex और nofollow मिले। यह access control नहीं है।
 - **Editor** — Gutenberg में दो अंतरों का हिंदी draft सहेजा। दोबारा खोलने और authenticated theme preview में चारों पंक्तियाँ मिलीं। दूसरे draft में staging image URL, caption और link सहेजे। दोनों unpublished हैं।
+
+### 2027-01-01 · `docs/website-progress` · `docs: record phase 0 preview, privacy and scheduler results`
+
+- **Editor** — दोनों drafts दोबारा खोले और theme previews मिलाए। Mobile canvas में caption व link सहित चित्र 521 × 274 पर दिखा। दोनों लेख unpublished हैं।
+- **Visibility** — anonymous preview पर दोनों के लिए 404 और REST पर 401 मिला। Homepage, feed और REST search में test content नहीं मिला। Staging पर noindex जानबूझकर सक्रिय है।
+- **Site Health** — दोबारा जाँच में scheduled events चल रहे थे। 23 checks पास हुए। Server response median 321 ms था और पहली critical warning हट गई। Inactive themes, पुराना PHP, noindex और page cache की चार recommendations रहीं। वास्तविक समय पर scheduled publish की जाँच Phase 3 में करें।
+- **निर्णय** — Gutenberg मौजूदा hosting पर काम करता है। Quill demo में हिंदी input चला था, लेकिन custom implementation में storage, media और revisions जोड़ने पड़ेंगे। फ़ोन परीक्षण स्वीकार होने पर WordPress के native features को आधार बनाएँ। Production migration के लिए अलग अनुमति चाहिए।
