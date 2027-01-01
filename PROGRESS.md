@@ -1,15 +1,15 @@
 # amitkyadav.com — योजना और प्रगति
 
-**स्थिति • Phase 0 — फ़ोन पर अंतिम स्वीकृति बाकी है।** Hosting और Gutenberg की तकनीकी जाँच पूरी हुई। प्रस्तावित चुनाव self-hosted WordPress + Gutenberg + custom theme + publishing plugin है। मौजूदा Astro साइट अभी सक्रिय है।
+**स्थिति • Phase 1 जारी है।** अमित ने Gutenberg को मंज़ूरी दी। चुना हुआ architecture self-hosted WordPress, Gutenberg, custom theme और अलग publishing plugin है।
 
-**अगला काम** — अमित अपने फ़ोन पर नीचे के दोनों draft खोलकर हिंदी keyboard, gallery upload, autosave, reopen और preview जाँचें। सहज होने पर editor की स्वीकृति दर्ज करें। फिर Phase 1 में backup और isolated restore की जाँच करें। दायरा केवल staging है।
+**अगला काम** — केवल staging का backup, content inventory और अलग directory में restore का मिलान करें।
 
 ## स्वीकृत योजना
 
 | चरण | प्राथमिकता | काम और पूरा होने की कसौटी |
 |---|---|---|
-| 0 • फ़ोन पर स्वीकृति बाकी | P0 | Hosting और staging proof of concept सफल। Gutenberg प्राथमिक विकल्प है। Quill के लिए अलग CMS integration लगेगा। |
-| 1 • बाकी | P0 | Files, URLs, metadata, media और RSS की सूची, backup और isolated restore। Migration के बाद पुरानी links, series, audio और MDX blocks मिलाएँ। |
+| 0 • पूरा | P0 | Gutenberg स्वीकृत। फ़ोन के keyboard और gallery upload की regression जाँच Phase 2 में करें। |
+| 1 • जारी | P0 | Files, URLs, metadata, media और RSS की सूची, backup और isolated restore। Migration के बाद पुरानी links, series, audio और MDX blocks मिलाएँ। |
 | 2 • बाकी | P0 | आसान login, mobile editor, autosave/recovery, images, captions, gallery, video links, हिंदी और manual publishing |
 | 3 • बाकी | P0 | वास्तविक template में private preview, revisions, restore, schedule बदलना/रद्द करना और missed jobs की recovery |
 | 4A • बाकी | P0 | पहले sample content से local responsive HTML prototype दिखाएँ। मोबाइल और desktop पर homepage, swipe carousel, Technology, कविता, Stories, Life, About, footer और article preview देखें। Feedback के बाद अमित की स्वीकृति लें। |
@@ -141,3 +141,8 @@ flowchart LR
 - **Visibility** — anonymous preview पर दोनों के लिए 404 और REST पर 401 मिला। Homepage, feed और REST search में test content नहीं मिला। Staging पर noindex जानबूझकर सक्रिय है।
 - **Site Health** — दोबारा जाँच में scheduled events चल रहे थे। 23 checks पास हुए। Server response median 321 ms था और पहली critical warning हट गई। Inactive themes, पुराना PHP, noindex और page cache की चार recommendations रहीं। वास्तविक समय पर scheduled publish की जाँच Phase 3 में करें।
 - **निर्णय** — Gutenberg मौजूदा hosting पर काम करता है। Quill demo में हिंदी input चला था, लेकिन custom implementation में storage, media और revisions जोड़ने पड़ेंगे। फ़ोन परीक्षण स्वीकार होने पर WordPress के native features को आधार बनाएँ। Production migration के लिए अलग अनुमति चाहिए।
+
+### 2027-01-01 · `docs/website-progress` · `docs: accept Gutenberg and start staging migration audit`
+
+- **निर्णय** — Gutenberg स्वीकृत। स्वीकृति को वास्तविक फ़ोन पर सभी checks का प्रमाण नहीं माना गया है।
+- **दायरा** — Phase 1 में staging का मौजूदा Astro content और WordPress editorlab अलग-अलग जाँचें। Backup और restore artifacts को public repository से बाहर रखें।
