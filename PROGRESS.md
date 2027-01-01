@@ -2,7 +2,7 @@
 
 **स्थिति • Phase 1 जारी है।** अमित ने Gutenberg को मंज़ूरी दी। चुना हुआ architecture self-hosted WordPress, Gutenberg, custom theme और अलग publishing plugin है।
 
-**अगला काम** — स्थानीय isolated database में SQL import और पुनः export मिलाएँ। फिर उसी staging copy पर Gutenberg migration जाँचें।
+**अगला काम** — नई स्थानीय staging copy पर आठों लेखों का Gutenberg import और URL, media, draft तथा RSS regression जाँचें।
 
 ## स्वीकृत योजना
 
@@ -167,3 +167,8 @@ flowchart LR
 
 - **Backup** — editorlab के Site Health में मिले database identifier का hPanel और phpMyAdmin में मिलान किया। उसी database का SQL export लिया। 19 CREATE TABLE statements, सही prefix, staging site URL और COMMIT मिले।
 - **गोपनीयता** — SQL और credentials GitHub में नहीं रखे गए। Restore के नतीजे अलग दर्ज होंगे।
+
+### 2027-01-01 · `docs/website-progress` · `docs: verify staging SQL recovery and table checksums`
+
+- **SQL restore सफल** — 19 tables, 270 rows। MariaDB 12.3.4 staging export को स्थानीय MariaDB 12.3.2 में import किया। सभी CHECK TABLE सफल रहे। उसी copy को पुनः dump और import किया। 19/19 tables के row counts और extended checksums दोनों copies में समान मिले। Site URL भी editorlab से मिला।
+- **सीमा** — यह दो स्थानीय restores की तुलना है। चालू server के बदलते rows से snapshot के बाद तुलना नहीं की गई। Backup निजी है।
