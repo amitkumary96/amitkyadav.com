@@ -2,7 +2,7 @@
 
 **स्थिति • Phase 0 जारी है।** 1 जनवरी 2027 को सभी 12 product निर्णय स्वीकृत हुए। मौजूदा साइट Astro पर है। नई तकनीक का चुनाव hosting और वास्तविक फ़ोन के परीक्षण के बाद होगा।
 
-**अगला काम** — staging के `editor-lab` में अलग database और PHP scope जाँचें। दो पोस्ट के साथ फ़ोन पर editor का परीक्षण बाकी है।
+**अगला काम** — Staging WordPress में Site Health, draft save/reopen, preview और फ़ोन पर usability की जाँच करें।
 
 ## स्वीकृत योजना
 
@@ -122,3 +122,9 @@ flowchart LR
 - **जाँच** — staging workflow की FTPS destination और hPanel site selector का मिलान किया। PHP में MySQLi, PDO MySQL, GD, Imagick, OpenSSL, cURL और ZIP उपलब्ध हैं। MySQL client से server version तय नहीं होता।
 - **निर्णय** — Auto Installer staging dashboard पर भी parent domain चुनता है। Wizard में स्पष्ट रूप से `staging.amitkyadav.com/editor-lab` और नया database चुना। PHP version का default बदलाव साझा configuration को प्रभावित कर सकता है। मौजूदा PHP और staging scope सत्यापित होने पर ही आगे बढ़ें।
 - **शेष** — Installation की पुष्टि, वास्तविक database और editor परीक्षण, scheduled jobs और outbound access की जाँच। अभी production या अन्य domain पर deployment अधिकृत नहीं है।
+
+### 2027-01-01 · `docs/website-progress` · `docs: verify isolated staging WordPress install and Astro routes`
+
+- **किया** — Hostinger ने hyphen अस्वीकार किया। अंतिम path `staging.amitkyadav.com/editorlab/` है। WordPress को अलग subdirectory में नए database विकल्प और मौजूदा PHP 8.2 पर install किया।
+- **जाँच** — installation से पहले इस पते पर 404 था। बाद में WordPress home, login और REST index तीनों पर HTTP 200 मिला। staging का Astro homepage और पुराना CMS config भी HTTP 200 दे रहे हैं। Config में branch `staging` है।
+- **शेष** — server version, Site Health, authenticated editor और असली फ़ोन पर usability जाँचें। केवल installation से CMS का अंतिम चयन तय नहीं होता।
