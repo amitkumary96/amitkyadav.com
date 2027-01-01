@@ -2,7 +2,7 @@
 
 **स्थिति • Phase 0 जारी है।** 1 जनवरी 2027 को सभी 12 product निर्णय स्वीकृत हुए। मौजूदा साइट Astro पर है। नई तकनीक का चुनाव hosting और वास्तविक फ़ोन के परीक्षण के बाद होगा।
 
-**अगला काम** — hPanel की सुविधाएँ और उपलब्ध संसाधन जाँचें। अलग test site पर अमित से फ़ोन पर दो नमूने लिखवाकर editor तय करें। इस चरण में production पर बदलाव या deployment की अनुमति नहीं है।
+**अगला काम** — अलग test database और document root की उपलब्धता जाँचें। वास्तविक फ़ोन पर Gutenberg और वैकल्पिक editor से दो नमूने लिखकर देखें। Production में बदलाव की अनुमति नहीं है।
 
 ## स्वीकृत योजना
 
@@ -12,7 +12,8 @@
 | 1 • बाकी | P0 | Files, URLs, metadata, media और RSS की सूची, backup और isolated restore। Migration के बाद पुरानी links, series, audio और MDX blocks मिलाएँ। |
 | 2 • बाकी | P0 | आसान login, mobile editor, autosave/recovery, images, captions, gallery, video links, हिंदी और manual publishing |
 | 3 • बाकी | P0 | वास्तविक template में private preview, revisions, restore, schedule बदलना/रद्द करना और missed jobs की recovery |
-| 4 • बाकी | P0 | Responsive homepage, carousel, sections, About और footer का नया design |
+| 4A • बाकी | P0 | पहले sample content से local responsive HTML prototype दिखाएँ। मोबाइल और desktop पर homepage, swipe carousel, Technology, कविता, Stories, Life, About, footer और article preview देखें। Feedback के बाद अमित की स्वीकृति लें। |
+| 4B • बाकी | P0 | स्वीकृत UI को theme में लागू करें, staging पर prototype से मिलाएँ और review लें। |
 | 5 • बाकी | P0 | SEO, redirects, search, RSS, accessibility, performance, automated tests, backup और rollback rehearsal |
 | 6 • बाकी | P1 | Telegram bot से Publish Now, Review, Schedule, Regenerate और Reject। असफल या दोहरे अनुरोध का परीक्षण |
 | 7 • बाकी | P1 | अनुसंधान, स्रोत, duplicate जाँच, लेख का draft और Telegram notification |
@@ -78,7 +79,7 @@ flowchart LR
 | जाँच | परिणाम और शेष काम |
 |---|---|
 | वर्तमान deployment | GitHub workflows में Node 22 और FTPS मिले। Production `/public_html/` में और staging `/public_html/staging/` में है। Production workflow staging को exclude करता है। दोनों paths nested हैं। प्रयोग के लिए अलग document root और database की पुष्टि करें। |
-| Hosting | hPanel की account settings उपलब्ध नहीं हैं। [WordPress की सिफारिश](https://wordpress.org/requirements/) के अनुसार PHP 8.3+, MySQL 8.4+ या MariaDB 10.11+, HTTPS जाँचें। DB slots, disk, upload और memory limits, backup/restore, cron interval और outbound HTTPS भी जाँचें। [PHP info](https://www.hostinger.com/support/1583467-how-to-check-the-php-information-of-your-website-in-hostinger/) · [Cron](https://www.hostinger.com/support/1583465-how-to-set-up-a-cron-job-at-hostinger/) |
+| Hosting • आंशिक पुष्टि | hPanel में personal site और staging की पहचान, plan capacity, PHP options, weekly backups, MySQL, Add database और Cron Jobs के minute विकल्प देखे। अलग DB slot, DB engine version, test root isolation, outbound HTTPS, cron execution और restore अभी सत्यापित करने हैं। [WordPress requirements](https://wordpress.org/requirements/) के साथ तुलना करें। PHP version का बदलाव केवल अलग test environment में जाँच के बाद विचार करें। |
 | Gutenberg | [WordPress Playground](https://playground.wordpress.net/?url=%2Fwp-admin%2Fpost-new.php) में 390 px पर नया लेख, title, paragraph, Preview और Publish controls मिले। Automated input में focus editor body पर रहा और sample text की पुष्टि नहीं हुई। हिंदी typing का परिणाम अनिर्णीत है। |
 | वैकल्पिक editor | [Quill demo](https://quilljs.com/) में 390 px emulation पर हिंदी की दो पंक्तियाँ दर्ज हुईं। पूरे demo editor की scroll width 346 और client width 299 px थी। अपने sample पर layout फिर जाँचें। Quill custom editor की library है, पूरा CMS बनाने का काम अलग होगा। |
 | फ़ोन पर acceptance | दोनों में हिंदी कविता के दो अंतरे और फोटो, caption व source link वाला AI लेख आज़माएँ। Keyboard, autosave, बंद करके reopen, edit और preview जाँचें। पुराने MDX gallery/code और audio का conversion जाँचें। अमित की usability स्वीकृति और hosting जाँच के बाद ही विकल्प तय करें। |
@@ -109,3 +110,9 @@ flowchart LR
 - **किया** — 12 स्वीकृत निर्णय, दो publishing flows, अलग code release, Phase 0–9 और migration की कसौटियाँ दर्ज कीं। ऊपर का नया roadmap शुरुआती छह चरणों की जगह लागू है।
 - **जाँच** — दोनों deploy workflows देखे और isolated browser demos पर शुरुआती परीक्षण किया। परिणाम Phase 0 तालिका में हैं।
 - **अगला** — hPanel के plan और resources की पुष्टि, वास्तविक मोबाइल पर editor परीक्षण और तकनीक का अंतिम चयन।
+
+### 2027-01-01 · `docs/website-progress` · `docs: record hPanel review and UI prototype approval step`
+
+- **किया** — Phase 0 की hosting जाँच आगे बढ़ाई और Phase 4 में implementation से पहले local HTML preview व स्वीकृति जोड़ी।
+- **जाँच** — hPanel में settings पढ़ीं। नई installation, database creation, cron execution और deployment बाकी हैं। खाते की विस्तृत जानकारी repository से बाहर रखी गई है।
+- **अगला** — अलग test resources सत्यापित करें और फ़ोन पर कविता तथा फोटो वाले लेख की save, reopen और preview जाँच पूरी करें।
