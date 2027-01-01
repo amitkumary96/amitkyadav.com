@@ -2,7 +2,7 @@
 
 **स्थिति • Phase 1 जारी है।** अमित ने Gutenberg को मंज़ूरी दी। चुना हुआ architecture self-hosted WordPress, Gutenberg, custom theme और अलग publishing plugin है।
 
-**अगला काम** — editorlab के लिए अलग database और files का backup/restore सत्यापित करें। फिर disposable staging copy में import करके पुरानी URLs, media, series, RSS और MDX rendering का मिलान करें। वर्तमान दायरा केवल staging है।
+**अगला काम** — स्थानीय isolated database में SQL import और पुनः export मिलाएँ। फिर उसी staging copy पर Gutenberg migration जाँचें।
 
 ## स्वीकृत योजना
 
@@ -162,3 +162,8 @@ flowchart LR
 | `/poet/recitation-check/` | ड्राफ्ट | WAV और audio player |
 | `/engineer/component-reference/` | ड्राफ्ट | Callout, code, Figure, Gallery और Video |
 | `/story/fixture-series-part-1/`, `-2/`, `-3/` | ड्राफ्ट | तीनों chapters का क्रम और `/series/story/fixture-series/` |
+
+### 2027-01-01 · `docs/website-progress` · `docs: capture the staging database backup scope`
+
+- **Backup** — editorlab के Site Health में मिले database identifier का hPanel और phpMyAdmin में मिलान किया। उसी database का SQL export लिया। 19 CREATE TABLE statements, सही prefix, staging site URL और COMMIT मिले।
+- **गोपनीयता** — SQL और credentials GitHub में नहीं रखे गए। Restore के नतीजे अलग दर्ज होंगे।
