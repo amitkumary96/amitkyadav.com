@@ -1,8 +1,8 @@
 # amitkyadav.com — योजना और प्रगति
 
-**स्थिति • Phase 3 जारी है।** Gutenberg का private preview, revisions restore और scheduled publishing staging editorlab पर जाँचें।
+**स्थिति • Phase 3 का staging परीक्षण पूरा है।** निजी preview, revisions restore और scheduled publishing सत्यापित हैं।
 
-**अगला काम** — वास्तविक फ़ोन की gallery और keyboard पर usability की पुष्टि लें। Phase 3 में revision-specific review, restore और scheduling जाँचें।
+**अगला काम** — Phase 4A में sample content के साथ responsive local HTML prototype तैयार करें। Implementation से पहले अमित की समीक्षा लें।
 
 ## स्वीकृत योजना
 
@@ -11,7 +11,7 @@
 | 0 • पूरा | P0 | Gutenberg स्वीकृत। फ़ोन के keyboard और gallery upload की regression जाँच Phase 2 में करें। |
 | 1 • पूरा | P0 | Staging SQL के 19 tables restore किए। स्थानीय WordPress में आठ लेख import हुए और Gutenberg के 46 blocks validate हुए। |
 | 2 • staging परीक्षण पूरा | P0 | आसान login, mobile editor, autosave/recovery, images, captions, gallery, video links, हिंदी और manual publishing |
-| 3 • जारी | P0 | वास्तविक template में private preview, revisions, restore, schedule बदलना/रद्द करना और missed jobs की recovery |
+| 3 • पूरा | P0 | निजी previews, revision restore, schedule बदलना व रद्द करना, due publication, rollback और isolated missed-event recovery सत्यापित। |
 | 4A • बाकी | P0 | पहले sample content से local responsive HTML prototype दिखाएँ। मोबाइल और desktop पर homepage, swipe carousel, Technology, कविता, Stories, Life, About, footer और article preview देखें। Feedback के बाद अमित की स्वीकृति लें। |
 | 4B • बाकी | P0 | स्वीकृत UI को theme में लागू करें, staging पर prototype से मिलाएँ और review लें। |
 | 5 • बाकी | P0 | SEO, redirects, search, RSS, accessibility, performance, automated tests, backup और rollback rehearsal |
@@ -219,3 +219,12 @@ flowchart LR
 - **Private preview** — staging post 20 के दो saved versions की 390 px पर तुलना की। हर बार theme में चुनी हुई प्रति दिखी। बिना login दोनों requests को 404 मिला।
 - **Restore** — WordPress के Revisions पेज से पहली प्रति restore की। दूसरी प्रति का पाठ हट गया। Draft status और private preview कायम रहे।
 - **Server cron** — hPanel में हर मिनट सिर्फ `staging.amitkyadav.com/editorlab/wp-cron.php` पर चलने वाली job जोड़ी। अन्य cron jobs या site-wide settings में बदलाव नहीं किया। अगला परीक्षण समय पर public release का है।
+
+### 2027-01-02 · `docs/website-progress` · `docs: verify staging scheduling and missed-event recovery`
+
+- **मैन्युअल flow** — Gutenberg में draft सेव करें, View → Preview in new tab से theme preview देखें, ज़रूरत पर Revisions → Restore This Revision इस्तेमाल करें। Publish settings में समय चुनकर Schedule करें।
+- **Schedule** — staging test post 20 का समय बदला, फिर पहले schedule को रद्द करके draft में लौटाया। अगला समय Gutenberg UI से `2027-01-02 10:44:01 UTC` पर सेट किया। पहले article 404, anonymous REST 401 और RSS में कोई test item नहीं मिला।
+- **Server job** — hPanel output में editorlab की नई minute job का सफल UTC timestamp मिला। निर्धारित समय के बाद लेख, WordPress homepage और RSS में test post मिली। Publication की सटीक latency नहीं मापी गई।
+- **Rollback** — post 20 फिर draft है। Anonymous article 404 और REST 401 लौटाते हैं। RSS HTTP 200 में test title नहीं है।
+- **Recovery** — अलग स्थानीय staging database में pending future post की cron entry खोने का परीक्षण किया। उसी event को फिर queue किया। WordPress के native hook ने post प्रकाशित की। दूसरा run सुरक्षित रहा। Entry गायब होने के इस मामले की recovery manual है। सामान्य due events editorlab की नई hPanel job से चलते हैं।
+- **Preview सीमा** — दोनों saved versions और restore का authenticated theme preview जाँचा। Native preview मौजूदा draft पढ़ता है। Telegram से approval जोड़ते समय उसी revision के लिए अलग validation चाहिए।
