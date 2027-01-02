@@ -1,8 +1,8 @@
 # amitkyadav.com — योजना और प्रगति
 
-**स्थिति • Phase 4B.0 शुरू है।** Staging का WP runtime सत्यापित है। अगला काम hPanel verification के बाद editorlab का fresh private backup और local restore है।
+**स्थिति • Phase 4B.0 जारी।** Fresh private staging SQL and file backups verified on Hostinger. Local restore pending.
 
-**अगला काम** — editorlab की निजी SQL और files copy लेकर isolated restore जाँचें।
+**अगला काम** — नई प्रति का private local transfer, hash verification और isolated restore।
 
 ## स्वीकृत योजना
 
@@ -287,3 +287,9 @@ flowchart LR
 - REST index, authenticated Site Health and RSS returned HTTP 200. Site URL and Home URL both resolve to HTTPS staging.amitkyadav.com/editorlab. WordPress and uploads are under public_html/staging/editorlab.
 - WP 7.2, Ipsum 1.0, Amit Write 0.1.2, PHP 8.2.37, MariaDB 12.3.4 with mysqli. Imagick active. PHP memory, upload and POST limits each 1536M. Execution limit 360 seconds. Site timezone +00:00. Actual permalink /%postname%/. WP_DEBUG and WP_CACHE disabled. Server/CDN cache needs separate verification.
 - Local Docker engine responded. Only hello-world was cached. hPanel displayed its security verification screen. Current DB export, full files including hidden configuration, account quotas, host cron, restore proof and PHP 8.4 compatibility remain open. Preserve earlier archives as historical recovery points. Next action: complete hPanel verification on the staging dashboard, then resume G02/G03.
+
+## Phase 4B.0 • Hostinger connector checkpoint
+
+- G01/G02 partial. Authenticated connector confirmed the valid editorlab installation and its dedicated folder. WordPress blog_public=0. PHP 8.4.29 CLI is available with mysqli, curl, mbstring, intl, imagick and zip. Web runtime remains the previously observed PHP 8.2.37.
+- G03 partial. Captured private staging database (19 CREATE TABLE statements) and complete editorlab files.tar (260 MiB, 10,848 entries including wp-config.php and .htaccess). Rechecked both SHA-256 on Hostinger. SQL abe48b78d797c46b9ee7b2a9fc247b448902db981bf4edc3430bb09bd9bdd418. TAR 4ba480078f4ac1691c6262ba537b481731bafdf43fbbe4bcd1a48c5890ec4725. Private host directory mode 0700. Use files.tar from SHA256SUMS. The initial gzip attempt was incomplete.
+- Next: transfer SQL, TAR and manifest over authenticated file access, verify both hashes on laptop, then isolate and restore. The connector offers shell and upload operations. Local authenticated file download access was not available in this session. G03–G06 remain open.
