@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Amit Write
  * Description: Mobile writing shortcuts for the staging editor.
- * Version: 0.1.1
+ * Version: 0.1.2
  */
 namespace AmitWrite;
 
@@ -17,6 +17,15 @@ const SECTIONS = [
     'story'    => ['Stories', 'कहानियाँ और अध्याय', 'hi-Latn'],
     'life'     => ['Life', 'Photos, videos and personal notes', 'hi-Latn'],
 ];
+
+// A shared cache can continue serving a withdrawn test post in the feed.
+add_action('template_redirect', function () {
+    if (is_feed()) {
+        nocache_headers();
+        header('CDN-Cache-Control: no-store');
+        header('X-LiteSpeed-Cache-Control: no-cache');
+    }
+}, 1);
 
 register_activation_hook(__FILE__, function () {
     foreach (SECTIONS as $slug => [$title]) {

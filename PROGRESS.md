@@ -1,8 +1,8 @@
 # amitkyadav.com — योजना और प्रगति
 
-**स्थिति • Phase 2 जारी है।** केवल staging editorlab में मोबाइल publishing का परीक्षण।
+**स्थिति • Phase 2 का staging browser परीक्षण पूरा है।** WordPress editorlab पर Amit Write 0.1.2 सक्रिय है।
 
-**अगला काम** — Phase 2 में staging पर मोबाइल से login, gallery upload, draft recovery और manual publishing का परीक्षण करें। Theme और plugin बनाते समय series navigation, language switch, legacy redirects और video playback अलग से जाँचें।
+**अगला काम** — वास्तविक फ़ोन की gallery और keyboard पर usability की पुष्टि लें। Phase 3 में revision-specific review, restore और scheduling जाँचें।
 
 ## स्वीकृत योजना
 
@@ -10,7 +10,7 @@
 |---|---|---|
 | 0 • पूरा | P0 | Gutenberg स्वीकृत। फ़ोन के keyboard और gallery upload की regression जाँच Phase 2 में करें। |
 | 1 • पूरा | P0 | Staging SQL के 19 tables restore किए। स्थानीय WordPress में आठ लेख import हुए और Gutenberg के 46 blocks validate हुए। |
-| 2 • जारी | P0 | आसान login, mobile editor, autosave/recovery, images, captions, gallery, video links, हिंदी और manual publishing |
+| 2 • staging परीक्षण पूरा | P0 | आसान login, mobile editor, autosave/recovery, images, captions, gallery, video links, हिंदी और manual publishing |
 | 3 • बाकी | P0 | वास्तविक template में private preview, revisions, restore, schedule बदलना/रद्द करना और missed jobs की recovery |
 | 4A • बाकी | P0 | पहले sample content से local responsive HTML prototype दिखाएँ। मोबाइल और desktop पर homepage, swipe carousel, Technology, कविता, Stories, Life, About, footer और article preview देखें। Feedback के बाद अमित की स्वीकृति लें। |
 | 4B • बाकी | P0 | स्वीकृत UI को theme में लागू करें, staging पर prototype से मिलाएँ और review लें। |
@@ -202,3 +202,10 @@ flowchart LR
 
 - **किया** — Amit Write 0.1.1 में केवल Write और post editor screens पर hosting chatbot के assets dequeue किए। Plugin का scope editorlab पर है।
 - **जाँच** — PHP syntax और WordPress update सफल। बिना overlay dismissal के नया browser test चल रहा है।
+
+### 2027-01-02 · `docs/website-progress` · `fix: prevent stale staging RSS after draft rollback`
+
+- **मैन्युअल रास्ता** — [Write](https://staging.amitkyadav.com/editorlab/wp-admin/admin.php?page=amit-write) → Technology, Poetry, Stories या Life → Save draft → Preview → Publish। केवल WordPress editorlab पर article, homepage और RSS अपडेट होते हैं। Astro homepage अलग है।
+- **दोबारा परीक्षण** — 390 px Chrome में chatbot के बिना दोनों native Publish controls काम किए। बिना login article, homepage और RSS पर 200 और test title मिले। Test post 12 को draft किया। Anonymous REST 401, article 404 और homepage पर title अनुपस्थित था।
+- **RSS** — rollback के बाद एक stale response मिला। 0.1.2 में केवल editorlab feeds पर no-store लगाया। तीन requests में no-store, max-age=0 और test title अनुपस्थित मिला। पहले cache हुई बाहरी copies की expiry अलग हो सकती है।
+- **सीमा** — मोबाइल viewport में Gutenberg और WordPress media API से परीक्षण किया। असली फ़ोन का native gallery picker और keyboard अभी user acceptance में हैं। Test photos media library में और लेख draft में है।
