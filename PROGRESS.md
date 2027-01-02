@@ -213,3 +213,9 @@ flowchart LR
 ### 2027-01-02 · `docs/website-progress` · `docs: start staging preview, revisions and scheduling checks`
 
 - **दायरा** — अलग staging test post से private preview, revision restore, schedule बदलना और रद्द करना, due publication और recovery जाँचें। अंतिम परीक्षण के बाद test article वापस draft करें।
+
+### 2027-01-02 · `docs/website-progress` · `docs: record staging revision restore and cron setup`
+
+- **Private preview** — staging post 20 के दो saved versions की 390 px पर तुलना की। हर बार theme में चुनी हुई प्रति दिखी। बिना login दोनों requests को 404 मिला।
+- **Restore** — WordPress के Revisions पेज से पहली प्रति restore की। दूसरी प्रति का पाठ हट गया। Draft status और private preview कायम रहे।
+- **Server cron** — hPanel में हर मिनट सिर्फ `staging.amitkyadav.com/editorlab/wp-cron.php` पर चलने वाली job जोड़ी। अन्य cron jobs या site-wide settings में बदलाव नहीं किया। अगला परीक्षण समय पर public release का है।
