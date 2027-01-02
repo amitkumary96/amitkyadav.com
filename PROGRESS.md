@@ -190,3 +190,10 @@ flowchart LR
 
 - **किया** — editorlab तक सीमित Amit Write plugin में चार category shortcuts, हाल के draft और मूल Gutenberg editor जोड़े। स्रोत `amit-write/` में है।
 - **जाँच** — staging पर plugin सक्रिय हुआ। 390 px browser में Write खुला और Technology से नया draft सही category के साथ सेव हुआ। आगे media, recovery, preview, publish और rollback जाँचें।
+
+### 2027-01-02 · `docs/website-progress` · `docs: record mobile publishing and recovery test`
+
+- **Mobile Chrome** — 390 × 844 पर Technology चुना, हिंदी और English content डाला और draft सेव किया। Autosave endpoint से 200 मिला। नया marker server और फिर से खोले editor में समान था।
+- **Media** — staging fixtures की PNG और WebP फ़ाइलें WordPress media API से upload हुईं। Caption, alt text, inline image, gallery, source और video link reload के बाद सही मिले। Preview width 390 px रही।
+- **Publish** — Hostinger Agent का overlay बंद करने के बाद test post 12 को Gutenberg में publish किया। बिना login के article, homepage और RSS तीनों पर HTTP 200 और test title मिला। Post वापस draft किया।
+- **अगला** — overlay का स्थायी समाधान staging में जाँचें। वास्तविक फ़ोन की gallery picker और keyboard पर अलग user acceptance बाकी है।
