@@ -1,6 +1,6 @@
 # amitkyadav.com — योजना और प्रगति
 
-**स्थिति • Phase 4A का स्थानीय प्रोटोटाइप समीक्षा के लिए तैयार है।**
+**स्थिति • Phase 4A के तीन स्थानीय डिज़ाइन समीक्षा के लिए तैयार हैं।**
 
 **अगला काम** — अमित से मोबाइल और डेस्कटॉप पर feedback लें। स्पष्ट स्वीकृति के बाद ही Phase 4B शुरू करें।
 
@@ -243,3 +243,11 @@ flowchart LR
 - मूल पाठ “रात और तुम” और “जो सोया नहीं” staging snapshot से हैं। पहले शीर्षक का प्रदर्शन देवनागरी में है। पाँच अन्य लेख और About का परिचय नमूने हैं। चित्र AI से बने हैं। RSS केवल स्थानीय उदाहरण है।
 - Chrome/Playwright में 320, 390, 768, 1024 और 1440 px पर carousel controls, keyboard, हिंदी search, QA filter, dark mode toggle और सभी सात लेखों व सेक्शनों की चौड़ाई जाँची। 390 px पर simulated swipe भी पास हुआ। असली फ़ोन पर समीक्षा बाकी है।
 - कोई साइट, CMS, theme या deployment नहीं बदला। अगले review में Life के लिए वास्तविक वीडियो लिंक और About का पाठ भी तय करें।
+
+### Phase 4A — तीन डिज़ाइन की तुलना, निर्णय बाकी
+
+- स्थानीय `outputs/Compare.html` में तीनों interactive previews और मोबाइल व्यू हैं। दूसरे लैपटॉप पर यही एक फ़ाइल कॉपी करें। `Mobile.png` और `Desktop.png` में एक साथ तुलना है। GitHub में केवल यह नोट है।
+- अस्थायी प्राथमिकता 1. B Tech Digest (अगले लेख और विषय फ़िल्टर), 2. A Illustrated Journal (निजी पहचान और कविता), 3. C Cinematic Magazine (चित्र प्रधान, हर पोस्ट के लिए अच्छे crop की ज़रूरत)। अभी कोई चयन स्वीकृत नहीं हुआ है।
+- [The Verge](https://www.theverge.com/) से विषय और खोज, [Craig Mod](https://craigmod.com/) से निजी लेखन, [The Atlantic](https://www.theatlantic.com/world/) से पत्रिका के सेक्शन देखे। [Simon Willison](https://simonwillison.net/) की समयानुसार सूची में दृश्य खोज कम रहेगी और [Josh Comeau](https://www.joshwcomeau.com/) जैसा tutorial केंद्रित ढाँचा दैनिक समाचार के लिए कम उपयुक्त लगा।
+- कसौटियाँ मोबाइल पर लेख मिलने की आसानी, AI प्राथमिकता, द्विभाषी पढ़ना, निजी पहचान, विस्तार, चित्र तैयार करने का काम। एक ही सात लेखों के साथ Chrome में 320, 390, 768, 1024 और 1440 px पर परीक्षण। 390 px पर swipe simulation, search, QA filter, theme और article navigation की जाँच। Compare में तीनों से लेख खुले। असली फोन और पाठक परीक्षण बाकी हैं।
+- C का व्यक्ति काल्पनिक है। B और C के कवर AI से बने हैं। अगले कदम में अमित की पसंद और प्रतिक्रिया लें। तब तक कोई theme implementation या deployment नहीं।
