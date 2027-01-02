@@ -1,8 +1,8 @@
 # amitkyadav.com — योजना और प्रगति
 
-**स्थिति • Phase 4B.0 के PHP 8.4 functional tests पूरे।** Backup restore, fresh login, upload, scheduling और rollback verified।
+**स्थिति • Phase 4B.1 जारी।** D2.1 content contract का पहला संस्करण और local metadata backfill rehearsal पास।
 
-**अगला काम** — Phase 4B.1 की शुरुआत पर D2.1 content contract और local migration tests। Host deployment से पहले account headroom और credential status जाँचें।
+**अगला काम** — feature/d21-content-contract पर full fixture, media और Gutenberg revision regression पूरा करें।
 
 ## स्वीकृत योजना
 
@@ -324,3 +324,11 @@ The locally verified backup stays in work/private-4b. Use the hashes above when 
 | Shared hosting plan | Connector reported Premium v2. Hostinger lists Web Premium at one CPU core, 2 GB RAM, 20 GB disk, 400,000 inodes, 40 PHP workers and 12,288 KB/s I/O. These are published plan figures. Account-specific assigned quotas and current headroom were not independently readable through the connector. [Hostinger plan limits](https://www.hostinger.com/support/6976044-parameters-and-limits-of-hosting-plans-in-hostinger/) |
 
 Resume from this docs branch and the existing verified local backup. Phase 4B.0 functional tests are complete. Account resource headroom and confirmation of earlier credential rotation remain deployment checks. No permanent PHP change was part of this verification.
+
+### Phase 4B.1 • D2.1 content contract and local rehearsal
+
+- Code is on [feature/d21-content-contract](https://github.com/amitkumary96/amitkyadav.com/tree/feature/d21-content-contract) at fafe15b, branched from 8b8575b. Resume code work on that branch. Deployment workflows are separate.
+- Registered Technology, Poetry, Stories and Life as a section registry matching legacy category slugs, with a separate topics taxonomy and private typed metadata for language, editorial review, series, sources, media and homepage selection. Topics do not own permalinks. Publisher enforcement, editor controls and language pairing come later.
+- Fresh network-isolated PHP 8.4 clone lab42 imported the verified editorlab SQL. The backfill found five unmarked posts and applied zero changes. Six repository fixtures were then seeded locally, including two poems, one Roman Hindi draft and three story chapters. Applied six metadata records, then zero on rerun. Core post data, whitespace, date, status, categories and permalink settings matched before and after. Anonymous REST kept drafts and private fields hidden. Chapter sequence verified. An author edit blocked the old manifest and was still flagged after dry-run refresh.
+- Source: core post fields plus Astro path, language and series metadata. Manifest ties a stable path to an existing post ID, checksum and same-database featured attachment ID. Full Astro ingestion, cross-environment media remapping and all-eight fixture media/Gutenberg revision regression are still open. Hostinger onboarding emits a PHP 8.4 deprecation warning on the clone. Bootstrap diagnostics are routed away from the JSON manifest.
+- Same-machine rerun evidence lives under work/private-4b. The original SQL and TAR are reusable and were not modified. Locally run only in a separate network-isolated clone. Phase 4B.1 remains open for the full content fixture matrix.
