@@ -1,6 +1,6 @@
 # amitkyadav.com • D2.1 execution checklist
 
-**Planning snapshot 2027-01-02 · owner Amit · execution not started**
+**Execution status** — 4B.0 authorized and started. G01/G02 partial. G03–G06 pending.
 
 Read this with [PROGRESS.md](PROGRESS.md) on [docs/website-progress](https://github.com/amitkumary96/amitkyadav.com/tree/docs/website-progress). This checklist supersedes earlier tool shortlists and rough time estimates. D2 is the chosen direction. D2.1 is the review reference. No approval to implement, install, deploy, send messages, merge or migrate is implied by these notes.
 
@@ -179,3 +179,9 @@ Recheck volatile versions, free quotas and actual plan limits at the relevant ga
 - [Ollama package](https://ollama.com/library/qwen3:4b)
 - [Ollama settings](https://docs.ollama.com/faq)
 - [Mail quota](https://help.brevo.com/hc/en-us/articles/208580669-FAQs-What-are-the-limits-of-the-Free-plan)
+
+## Phase 4B.0 • staging preflight evidence
+
+- REST index, authenticated Site Health and RSS returned HTTP 200. Site URL and Home URL both resolve to HTTPS staging.amitkyadav.com/editorlab. WordPress and uploads are under public_html/staging/editorlab.
+- WP 7.2, Ipsum 1.0, Amit Write 0.1.2, PHP 8.2.37, MariaDB 12.3.4 with mysqli. Imagick active. PHP memory, upload and POST limits each 1536M. Execution limit 360 seconds. Site timezone +00:00. Actual permalink /%postname%/. WP_DEBUG and WP_CACHE disabled. Server/CDN cache needs separate verification.
+- Local Docker engine responded. Only hello-world was cached. hPanel displayed its security verification screen. Current DB export, full files including hidden configuration, account quotas, host cron, restore proof and PHP 8.4 compatibility remain open. Preserve earlier archives as historical recovery points. Next action: complete hPanel verification on the staging dashboard, then resume G02/G03.

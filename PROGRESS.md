@@ -1,8 +1,8 @@
 # amitkyadav.com — योजना और प्रगति
 
-**स्थिति • D2 चुना गया है। D2.1 की समीक्षा और Phase 4B की अनुमति बाकी हैं।** [Execution checklist](EXECUTION-PLAN.md) में फ़ैसले, सीमाएँ, स्रोत और सभी लंबित परीक्षण हैं।
+**स्थिति • Phase 4B.0 शुरू है।** Staging का WP runtime सत्यापित है। अगला काम hPanel verification के बाद editorlab का fresh private backup और local restore है।
 
-**अगला काम** — अमित के कहने पर G01 से शुरू करें। पहले staging editorlab की read-only जाँच। PHP, backup और recovery की पुष्टि के बिना host पर implementation नहीं।
+**अगला काम** — editorlab की निजी SQL और files copy लेकर isolated restore जाँचें।
 
 ## स्वीकृत योजना
 
@@ -281,3 +281,9 @@ flowchart LR
 - [ ] C01 से Q6 · सामग्री, भाषा, UI, editor, staging package, QA और rollback। Phase 6–9 के लिए अलग Telegram, स्रोत, local AI और email जाँचें हैं।
 - **हर कार्य के बाद** — संबंधित checklist ID, code commit, test result, rollback और अगला कदम दोनों Markdown फाइलों में अद्यतन करें। GitHub read-back और लोकल मिलान करें। मॉडल बदलना उचित हो तो अमित को बताकर रुकें।
 - **सीमा** — केवल planning और docs। कोई install, site access, CMS edit, deploy या production परिवर्तन नहीं। पुराने समय और token अनुमान गारंटी नहीं हैं।
+
+## Phase 4B.0 • staging preflight evidence
+
+- REST index, authenticated Site Health and RSS returned HTTP 200. Site URL and Home URL both resolve to HTTPS staging.amitkyadav.com/editorlab. WordPress and uploads are under public_html/staging/editorlab.
+- WP 7.2, Ipsum 1.0, Amit Write 0.1.2, PHP 8.2.37, MariaDB 12.3.4 with mysqli. Imagick active. PHP memory, upload and POST limits each 1536M. Execution limit 360 seconds. Site timezone +00:00. Actual permalink /%postname%/. WP_DEBUG and WP_CACHE disabled. Server/CDN cache needs separate verification.
+- Local Docker engine responded. Only hello-world was cached. hPanel displayed its security verification screen. Current DB export, full files including hidden configuration, account quotas, host cron, restore proof and PHP 8.4 compatibility remain open. Preserve earlier archives as historical recovery points. Next action: complete hPanel verification on the staging dashboard, then resume G02/G03.
