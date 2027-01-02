@@ -1,6 +1,6 @@
 # amitkyadav.com • D2.1 execution checklist
 
-**Execution status** — 4B.0 local restore and scoped PHP test complete. Staging deployment checks remain open as recorded below.
+**Execution status** — 4B.0 functional tests passed. Remaining deployment checks are recorded below.
 
 Read this with [PROGRESS.md](PROGRESS.md) on [docs/website-progress](https://github.com/amitkumary96/amitkyadav.com/tree/docs/website-progress). This checklist supersedes earlier tool shortlists and rough time estimates. D2 is the chosen direction. D2.1 is the review reference. No approval to implement, install, deploy, send messages, merge or migrate is implied by these notes.
 
@@ -60,9 +60,9 @@ One WordPress installation per environment. One editorial store. GitHub carries 
 - [ ] G01 Record branch SHA, current theme and plugin versions, WP Site Health, exact home/siteurl, HTTPS and redirect path, folder mapping, independent database identity/prefix, cron list, timezone, robots/noindex, cache layers and recent error counts. Never log passwords. Confirm staging origin and path before each write. Stop on redirects outside editorlab.
 - [ ] G02 Check editorlab disk/inodes, memory, file and POST sizes, request timeout, PHP workers, extensions including mysqli, curl, mbstring, intl, GD/Imagick, fileinfo and ZIP, REST permalinks, loopback, scheduled calls, ability to upload and roll back. Plan quotas may be shared. Do not load-test the shared host. Record unavailable metrics as unknown.
 - [x] G03 Create fresh dated private SQL + files including uploads, hidden config, plugins and theme. Verify checksums and restore to an offline clone with mail, external requests, analytics, scheduled events and webhooks disabled. Match table counts, sample media, published/draft state and admin access. Keep previous theme and ZIPs ready. Never assume the Phase 1 copy includes later work.
-- [ ] G04 PHP 8.2 upstream support ended 31 Dec 2026. Confirm actual runtime or documented vendor coverage. Test 8.4 on the clone first. With staging execution authorized, use only a proven editorlab folder override if required. Preserve the original local .htaccess contents including rewrite rules. Hostinger documents a folder handler but does not carry over PHP options/extensions. Check web Site Health again, not just CLI. Verify login, upload, REST, preview, feed, cron, no fatal errors. Restore only the saved folder configuration on failure. If isolation cannot be proved, stay local and ask Hostinger about scope.
+- [x] G04 PHP 8.2 upstream support ended 31 Dec 2026. Confirm actual runtime or documented vendor coverage. Test 8.4 on the clone first. With staging execution authorized, use only a proven editorlab folder override if required. Preserve the original local .htaccess contents including rewrite rules. Hostinger documents a folder handler but does not carry over PHP options/extensions. Check web Site Health again, not just CLI. Verify login, upload, REST, preview, feed, cron, no fatal errors. Restore only the saved folder configuration on failure. If isolation cannot be proved, stay local and ask Hostinger about scope.
 - [ ] G05 Confirm current access restrictions and noindex. Noindex does not restrict visitors. Preserve private draft authorization. Check that any staging access gate allows the legitimate cron path without exposing admin. No public debug logs. Confirm the previously visible staging credential was replaced privately before privileged sessions.
-- [ ] G06 Record a pass/fail table and package size limits. A failed host gate blocks deployment, not independent local work.
+- [x] G06 Record a pass/fail table and package size limits. A failed host gate blocks deployment, not independent local work.
 
 ### 4B.1 • Content contract and migration tests
 
@@ -209,3 +209,16 @@ Recheck volatile versions, free quotas and actual plan limits at the relevant ga
 | Host limits (G01/G02/G06) | PHP memory, upload and POST each 1536M. Execution limit 360 seconds. Account quotas, worker limits, CDN behavior and recent error counts were not verified. Treat PHP numbers as upper bounds, not package acceptance. |
 
 The locally verified backup stays in work/private-4b. Use the hashes above when resuming on this machine. Remaining host gates apply to staging deployment. Independent local work can proceed under the next authorized phase. Final observed staging runtime after rollback is PHP 8.2.37.
+
+### Phase 4B.0 • PHP 8.4 functional verification
+
+| Check | Evidence |
+|---|---|
+| Runtime and rollback (G04) | WordPress Site Health confirmed 8.4.29 in editorlab with the folder-scoped handler. The temporary handler was removed after testing. The rollback probe confirmed 8.2.37 and working REST, RSS and admin pages. The restored .htaccess matched the archived file, and the post counts returned to one published and four drafts. |
+| Fresh authentication | A generated disposable subscriber signed in with a fresh non-authenticated session and opened its WordPress profile. Removed the subscriber after the test. Existing administrator credentials were not used for the fresh login test. |
+| Media upload | Uploaded a PNG through the authenticated WordPress media API. The attachment URL returned HTTP 200 and WordPress reported five generated sizes. Removed the test attachment. |
+| Scheduled publishing | Scheduled for 2027-01-02 17:03:41 UTC. Anonymous REST returned 401 before the deadline. At 17:05:04 UTC, anonymous REST showed publish and the article returned HTTP 200. Removed the temporary article. The connector showed the editorlab cron configured for every minute. Exact second of publication and which request executed the due event were not measured. |
+| Effective editorlab limits (G02/G06) | Site Health on PHP 8.4.29 showed 256 MB upload, 256 MB POST, 512 MB PHP memory and 300 seconds execution time, with Imagick and mysqli active. These are runtime caps. A small PNG was tested. No testing at quota limits. |
+| Shared hosting plan | Connector reported Premium v2. Hostinger lists Web Premium at one CPU core, 2 GB RAM, 20 GB disk, 400,000 inodes, 40 PHP workers and 12,288 KB/s I/O. These are published plan figures. Account-specific assigned quotas and current headroom were not independently readable through the connector. [Hostinger plan limits](https://www.hostinger.com/support/6976044-parameters-and-limits-of-hosting-plans-in-hostinger/) |
+
+Resume from this docs branch and the existing verified local backup. Phase 4B.0 functional tests are complete. Account resource headroom and confirmation of earlier credential rotation remain deployment checks. No permanent PHP change was part of this verification.

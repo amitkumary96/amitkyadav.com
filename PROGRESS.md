@@ -1,8 +1,8 @@
 # amitkyadav.com — योजना और प्रगति
 
-**स्थिति • Phase 4B.0** — लोकल restore, editorlab वेब PHP 8.4 और rollback का परीक्षण पास। अंतिम वेब संस्करण 8.2.37।
+**स्थिति • Phase 4B.0 के PHP 8.4 functional tests पूरे।** Backup restore, fresh login, upload, scheduling और rollback verified।
 
-**अगला काम** — स्टेजिंग रिलीज़ से पहले PHP 8.4 पर बाकी publishing checks और hosting limits सत्यापित करें।
+**अगला काम** — Phase 4B.1 की शुरुआत पर D2.1 content contract और local migration tests। Host deployment से पहले account headroom और credential status जाँचें।
 
 ## स्वीकृत योजना
 
@@ -311,3 +311,16 @@ flowchart LR
 | Host limits (G01/G02/G06) | PHP memory, upload and POST each 1536M. Execution limit 360 seconds. Account quotas, worker limits, CDN behavior and recent error counts were not verified. Treat PHP numbers as upper bounds, not package acceptance. |
 
 The locally verified backup stays in work/private-4b. Use the hashes above when resuming on this machine. Remaining host gates apply to staging deployment. Independent local work can proceed under the next authorized phase. Final observed staging runtime after rollback is PHP 8.2.37.
+
+### Phase 4B.0 • PHP 8.4 functional verification
+
+| Check | Evidence |
+|---|---|
+| Runtime and rollback (G04) | WordPress Site Health confirmed 8.4.29 in editorlab with the folder-scoped handler. The temporary handler was removed after testing. The rollback probe confirmed 8.2.37 and working REST, RSS and admin pages. The restored .htaccess matched the archived file, and the post counts returned to one published and four drafts. |
+| Fresh authentication | A generated disposable subscriber signed in with a fresh non-authenticated session and opened its WordPress profile. Removed the subscriber after the test. Existing administrator credentials were not used for the fresh login test. |
+| Media upload | Uploaded a PNG through the authenticated WordPress media API. The attachment URL returned HTTP 200 and WordPress reported five generated sizes. Removed the test attachment. |
+| Scheduled publishing | Scheduled for 2027-01-02 17:03:41 UTC. Anonymous REST returned 401 before the deadline. At 17:05:04 UTC, anonymous REST showed publish and the article returned HTTP 200. Removed the temporary article. The connector showed the editorlab cron configured for every minute. Exact second of publication and which request executed the due event were not measured. |
+| Effective editorlab limits (G02/G06) | Site Health on PHP 8.4.29 showed 256 MB upload, 256 MB POST, 512 MB PHP memory and 300 seconds execution time, with Imagick and mysqli active. These are runtime caps. A small PNG was tested. No testing at quota limits. |
+| Shared hosting plan | Connector reported Premium v2. Hostinger lists Web Premium at one CPU core, 2 GB RAM, 20 GB disk, 400,000 inodes, 40 PHP workers and 12,288 KB/s I/O. These are published plan figures. Account-specific assigned quotas and current headroom were not independently readable through the connector. [Hostinger plan limits](https://www.hostinger.com/support/6976044-parameters-and-limits-of-hosting-plans-in-hostinger/) |
+
+Resume from this docs branch and the existing verified local backup. Phase 4B.0 functional tests are complete. Account resource headroom and confirmation of earlier credential rotation remain deployment checks. No permanent PHP change was part of this verification.
