@@ -1,6 +1,6 @@
 # amitkyadav.com — योजना और प्रगति
 
-**स्थिति • Phase 2 का staging browser परीक्षण पूरा है।** WordPress editorlab पर Amit Write 0.1.2 सक्रिय है।
+**स्थिति • Phase 3 जारी है।** Gutenberg का private preview, revisions restore और scheduled publishing staging editorlab पर जाँचें।
 
 **अगला काम** — वास्तविक फ़ोन की gallery और keyboard पर usability की पुष्टि लें। Phase 3 में revision-specific review, restore और scheduling जाँचें।
 
@@ -11,7 +11,7 @@
 | 0 • पूरा | P0 | Gutenberg स्वीकृत। फ़ोन के keyboard और gallery upload की regression जाँच Phase 2 में करें। |
 | 1 • पूरा | P0 | Staging SQL के 19 tables restore किए। स्थानीय WordPress में आठ लेख import हुए और Gutenberg के 46 blocks validate हुए। |
 | 2 • staging परीक्षण पूरा | P0 | आसान login, mobile editor, autosave/recovery, images, captions, gallery, video links, हिंदी और manual publishing |
-| 3 • बाकी | P0 | वास्तविक template में private preview, revisions, restore, schedule बदलना/रद्द करना और missed jobs की recovery |
+| 3 • जारी | P0 | वास्तविक template में private preview, revisions, restore, schedule बदलना/रद्द करना और missed jobs की recovery |
 | 4A • बाकी | P0 | पहले sample content से local responsive HTML prototype दिखाएँ। मोबाइल और desktop पर homepage, swipe carousel, Technology, कविता, Stories, Life, About, footer और article preview देखें। Feedback के बाद अमित की स्वीकृति लें। |
 | 4B • बाकी | P0 | स्वीकृत UI को theme में लागू करें, staging पर prototype से मिलाएँ और review लें। |
 | 5 • बाकी | P0 | SEO, redirects, search, RSS, accessibility, performance, automated tests, backup और rollback rehearsal |
@@ -209,3 +209,7 @@ flowchart LR
 - **दोबारा परीक्षण** — 390 px Chrome में chatbot के बिना दोनों native Publish controls काम किए। बिना login article, homepage और RSS पर 200 और test title मिले। Test post 12 को draft किया। Anonymous REST 401, article 404 और homepage पर title अनुपस्थित था।
 - **RSS** — rollback के बाद एक stale response मिला। 0.1.2 में केवल editorlab feeds पर no-store लगाया। तीन requests में no-store, max-age=0 और test title अनुपस्थित मिला। पहले cache हुई बाहरी copies की expiry अलग हो सकती है।
 - **सीमा** — मोबाइल viewport में Gutenberg और WordPress media API से परीक्षण किया। असली फ़ोन का native gallery picker और keyboard अभी user acceptance में हैं। Test photos media library में और लेख draft में है।
+
+### 2027-01-02 · `docs/website-progress` · `docs: start staging preview, revisions and scheduling checks`
+
+- **दायरा** — अलग staging test post से private preview, revision restore, schedule बदलना और रद्द करना, due publication और recovery जाँचें। अंतिम परीक्षण के बाद test article वापस draft करें।
