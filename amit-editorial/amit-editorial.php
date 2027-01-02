@@ -79,3 +79,5 @@ register_activation_hook(__FILE__, __NAMESPACE__.'\seed_topics');
 if (wp_get_environment_type() !== 'local') return;
 require_once __DIR__ . '/bilingual.php';
 register_activation_hook(__FILE__, __NAMESPACE__.'\install_pairs');
+
+require_once __DIR__ . '/public-editions.php';

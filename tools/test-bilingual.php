@@ -17,7 +17,7 @@ if (($argv[1] ?? '') === 'race') {
     echo create_translation((int)$argv[2],'hi');
     exit;
 }
-$source = wp_insert_post(['post_title'=>'Local AI brief','post_content'=>'Original','post_status'=>'draft','meta_input'=>['_amit_language'=>'en']]);
+$source = wp_insert_post(['post_title'=>'Local AI brief','post_content'=>'Original','post_status'=>'draft','meta_input'=>['_amit_language'=>'en','_amit_section'=>'engineer']]);
 $id = create_translation($source,'hi');
 ok(create_translation($source,'hi') === $id && (int)partner(edition($id))->post_id === $source,'reciprocal and repeatable pair');
 denied(fn()=>create_translation($source,'en'),'same language refused');
@@ -41,6 +41,14 @@ ok(!current_user_can('edit_post',$public),'public snapshot protected from direct
 wp_update_post(['ID'=>$id,'post_content'=>'दूसरा संस्करण']);
 denied(fn()=>release_translation($id),'edited translation needs new approval');
 ok(get_post_field('post_content',$public,'raw')==='पहला संस्करण','last approved edition remains visible');
+$approvalBeforeAutosave = review_stamp($id);
+$autosaveRequest = new WP_REST_Request('POST','/wp/v2/posts/'.$source.'/autosaves');
+$autosaveRequest->set_param('title','Uncommitted source autosave');
+$savedTarget = $id;
+$autosave = rest_do_request($autosaveRequest);
+$id = $savedTarget;
+ok($autosave->get_status() < 300 && get_post_field('post_title',$source,'raw')==='Local AI brief' &&
+    review_stamp($id)===$approvalBeforeAutosave,'Gutenberg autosave does not change the saved published source');
 $rev=wp_save_post_revision($id);
 if (!$rev) $rev=array_key_first(wp_get_post_revisions($id));
 approve_translation($id,review_stamp($id));
@@ -90,5 +98,28 @@ $guest=wp_insert_user(['user_login'=>'local_other_author','user_pass'=>wp_genera
 wp_set_current_user($guest);
 denied(fn()=>approve_translation($id,review_stamp($id)),'other author cannot approve editors pair');
 wp_set_current_user($admin->ID);
+$recovery=wp_insert_post(['post_title'=>'Recovery fixture','post_content'=>'Source body','meta_input'=>['_amit_language'=>'en','_amit_section'=>'engineer']]);
+$revised=create_translation($recovery,'hi');
+wp_update_post(['ID'=>$revised,'post_title'=>'Recovery translated','post_content'=>'Reviewable body']);
+$stamp=review_stamp($revised);
+approve_translation($revised,$stamp);
+$fail=static function($empty,$post) { return $empty || ($post['post_title']==='Recovery translated' && $post['post_status']==='publish'); };
+add_filter('wp_insert_post_empty_content',$fail,99,2);
+denied(fn()=>\AmitEditorial\release_pair($revised,$stamp),'simulated second write failure reports pending release');
+ok(get_post_status($recovery)==='publish' && !edition($revised)->public_id,'original remains live and failed public clone is rolled back');
+remove_filter('wp_insert_post_empty_content',$fail,99);
+$retry=release_translation($revised);
+ok(get_post_status($retry)==='publish' && release_translation($revised)===$retry,'retry releases once and reuses public ID');
+ok(wp_delete_post($revised,true)===false,'deletion preserves a released pair');
+wp_delete_post($retry,true);
+denied(fn()=>release_translation($revised),'deleted public edition requires fresh approval');
+approve_translation($revised,review_stamp($revised));
+ok(release_translation($revised)!==$retry,'approved replacement recovers deleted release');
+
+$parent=wp_insert_post(['post_type'=>'page','post_title'=>'Technology','post_name'=>'technology','post_status'=>'publish']);
+wp_insert_post(['post_type'=>'page','post_title'=>'Collision page','post_name'=>'collision-fixture','post_parent'=>$parent,'post_status'=>'publish']);
+$collision=wp_insert_post(['post_title'=>'Collision article','post_name'=>'collision-fixture','post_status'=>'publish','meta_input'=>['_amit_section'=>'engineer','_amit_language'=>'en']]);
+ok(\AmitEditorial\public_path(get_post($collision))==='','existing page wins route collision');
+
 $race=wp_insert_post(['post_title'=>'Concurrent fixture','meta_input'=>['_amit_language'=>'en']]);
 echo "LOCAL_FIXTURES $race $id\n";

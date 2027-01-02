@@ -167,7 +167,7 @@ function write_release(int $id,bool $cron): int {
     [$fields,$meta,$terms] = editorial_values($id);
     $public = (int)$target->public_id;
     if (!$public) {
-        $public = wp_insert_post(wp_slash(['post_title'=>$fields['post_title'],'post_status'=>'draft']),true);
+        $public = wp_insert_post(wp_slash(['post_title'=>$fields['post_title'],'post_name'=>sanitize_title($fields['post_title']).'-'.strtolower($target->lang), 'post_status'=>'draft']),true);
         if (is_wp_error($public)) throw new RuntimeException($public->get_error_message());
         $claimed = $wpdb->query($wpdb->prepare("UPDATE $table SET public_id=%d WHERE post_id=%d AND public_id IS NULL",$public,$id));
         if ($claimed !== 1) {
@@ -184,8 +184,10 @@ function write_release(int $id,bool $cron): int {
         if ($value === '' || $value === false) delete_post_meta($public,$key);
         else update_post_meta($public,$key,wp_slash($value));
     }
+    if (!hash_equals($target->approved,review_stamp($id))) throw new RuntimeException('An edition changed while releasing.');
     $result = wp_update_post(wp_slash($fields+['ID'=>$public,'post_status'=>'publish']),true);
     if (is_wp_error($result)) throw new RuntimeException($result->get_error_message());
+    if (get_post_status($public) !== 'publish') throw new RuntimeException('WordPress did not publish the translation.');
     if (get_post_status($id) === 'future') {
         $parked = wp_update_post(['ID'=>$id,'post_status'=>'draft'],true);
         if (is_wp_error($parked)) throw new RuntimeException($parked->get_error_message());
@@ -289,3 +291,22 @@ add_filter('rest_pre_insert_post',static function($prepared,$request) {
     return $prepared;
 },10,2);
 require_once __DIR__.'/translation-review.php';
+
+add_filter('pre_delete_post',static function($delete,$post) {
+    $row = $post->post_type === 'post' ? edition($post->ID) : null;
+    if ($row && ($row->public_id || ($row->is_source && (partner($row)->public_id ?? null)))) return false;
+    return $delete;
+},10,2);
+add_action('deleted_post',static function($id,$post) {
+    if ($post->post_type !== 'post') return;
+    global $wpdb;
+    $table = pair_table();
+    $row = edition($id);
+    if ($row && $row->is_source && ($other = partner($row))) {
+        $wpdb->delete($table,['post_id'=>$other->post_id]);
+        wp_clear_scheduled_hook('amit_publish_reviewed_translation',[(int)$other->post_id]);
+        wp_update_post(['ID'=>(int)$other->post_id,'post_status'=>'draft']);
+    }
+    $wpdb->delete($table,['post_id'=>$id]);
+    $wpdb->query($wpdb->prepare("UPDATE $table SET public_id=NULL,approved='' WHERE public_id=%d",$id));
+},10,2);

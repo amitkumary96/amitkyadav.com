@@ -7,7 +7,9 @@
 namespace AmitWrite;
 
 defined('ABSPATH') || exit;
-if (untrailingslashit(home_url()) !== 'https://staging.amitkyadav.com/editorlab') {
+$local = wp_get_environment_type() === 'local' && defined('AMIT_WRITE_LOCAL_TEST') && AMIT_WRITE_LOCAL_TEST &&
+    in_array(wp_parse_url(home_url(),PHP_URL_HOST),['127.0.0.1','localhost'],true);
+if (!$local && untrailingslashit(home_url()) !== 'https://staging.amitkyadav.com/editorlab') {
     return;
 }
 
@@ -113,6 +115,10 @@ add_action('enqueue_block_editor_assets', function () {
     if (!$category) {
         return;
     }
+    if (function_exists('AmitEditorial\register_content') && current_user_can('edit_post',$post->ID)) {
+        update_post_meta($post->ID,'_amit_section',$section);
+        update_post_meta($post->ID,'_amit_language',in_array($section,['engineer','poet'],true) ? SECTIONS[$section][2] : '');
+    }
     wp_enqueue_script('amit-write-start', plugins_url('start.js', __FILE__), ['wp-data', 'wp-editor', 'wp-dom-ready'], '0.1.0', true);
     wp_add_inline_script('amit-write-start', 'window.amitStart = ' . wp_json_encode([
         'post' => (int) $post->ID,
@@ -121,7 +127,7 @@ add_action('enqueue_block_editor_assets', function () {
 });
 
 add_filter('language_attributes', function ($attrs) {
-    if (!is_singular('post')) {
+    if (function_exists('AmitEditorial\article_language') || !is_singular('post')) {
         return $attrs;
     }
     foreach (SECTIONS as $slug => $section) {

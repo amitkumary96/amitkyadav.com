@@ -18,6 +18,10 @@ function review_form(int $id,string $op,string $label,string $stamp=''): void {
     if ($op === 'set_language') {
         echo '<label>Original language <select name="language" required><option value="">Choose</option><option value="hi">Hindi</option><option value="en">English</option><option value="hi-Latn">Roman Hindi</option></select></label>';
     }
+    if ($op === 'roman') {
+        printf('<label>Manual Roman Hindi<br><textarea class="large-text" rows="6" name="roman">%s</textarea></label>',
+            esc_textarea(get_post_meta($id,'_amit_roman_override',true)));
+    }
     if ($op === 'schedule') echo '<label>Release time (Asia/Kolkata) <input required name="when" type="datetime-local"></label>';
     submit_button($label,'secondary');
     echo '</form>';
@@ -31,6 +35,7 @@ function review_page(): void {
     $row = edition($id);
     $other = $row ? partner($row) : null;
     echo '<div class="wrap"><h1>Translation review</h1>';
+    if (article_language($id) === 'hi') review_form($id,'roman','Save Roman reading text');
     if (!$other) {
         $lang = get_post_meta($id,'_amit_language',true);
         if (in_array($lang,LANGUAGES,true)) review_form($id,'create','Create '.($lang==='en'?'Hindi':'English').' draft');
@@ -69,6 +74,10 @@ add_action('admin_post_amit_pair',static function() {
     check_admin_referer('amit_pair_'.$op.'_'.$id);
     try {
         switch ($op) {
+            case 'roman':
+                if (!current_user_can('edit_post',$id) || article_language($id) !== 'hi') throw new \RuntimeException('Hindi edition access required.');
+                update_post_meta($id,'_amit_roman_override',wp_slash(sanitize_textarea_field(wp_unslash($_POST['roman'] ?? ''))));
+                break;
             case 'set_language':
                 $lang = sanitize_key($_POST['language'] ?? '');
                 $lang = $lang === 'hi-latn' ? 'hi-Latn' : $lang;
