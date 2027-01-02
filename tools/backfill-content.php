@@ -8,7 +8,7 @@ require getcwd().'/wp-load.php';
 fwrite(STDERR, ob_get_clean());
 if (wp_get_environment_type() !== 'local' ||
     !in_array(wp_parse_url(home_url(), PHP_URL_HOST), ['localhost','127.0.0.1'], true) ||
-    !in_array(DB_HOST, ['localhost','127.0.0.1'], true)) {
+    !preg_match('~^(localhost|127[.]0[.]0[.]1)(:[0-9]{1,5})?$~D', DB_HOST)) {
     fwrite(STDERR, "Use an isolated local WordPress clone.\n");
     exit(2);
 }
