@@ -1,15 +1,15 @@
 # amitkyadav.com — योजना और प्रगति
 
-**स्थिति • Phase 1 जारी है।** अमित ने Gutenberg को मंज़ूरी दी। चुना हुआ architecture self-hosted WordPress, Gutenberg, custom theme और अलग publishing plugin है।
+**स्थिति • Phase 1 का staging rehearsal पूरा है।** Gutenberg और WordPress 7.2 की स्थानीय staging copy पर recovery और migration tests सफल रहे। Hosted editorlab में sample import नहीं किया गया।
 
-**अगला काम** — नई स्थानीय staging copy पर आठों लेखों का Gutenberg import और URL, media, draft तथा RSS regression जाँचें।
+**अगला काम** — Phase 2 में staging पर मोबाइल से login, gallery upload, draft recovery और manual publishing का परीक्षण करें। Theme और plugin बनाते समय series navigation, language switch, legacy redirects और video playback अलग से जाँचें।
 
 ## स्वीकृत योजना
 
 | चरण | प्राथमिकता | काम और पूरा होने की कसौटी |
 |---|---|---|
 | 0 • पूरा | P0 | Gutenberg स्वीकृत। फ़ोन के keyboard और gallery upload की regression जाँच Phase 2 में करें। |
-| 1 • जारी | P0 | Astro source restore और URL inventory सत्यापित। WordPress content export पढ़ा गया। पूर्ण WordPress restore और migration rehearsal बाकी हैं। |
+| 1 • पूरा | P0 | Staging SQL के 19 tables restore किए। स्थानीय WordPress में आठ लेख import हुए और Gutenberg के 46 blocks validate हुए। |
 | 2 • बाकी | P0 | आसान login, mobile editor, autosave/recovery, images, captions, gallery, video links, हिंदी और manual publishing |
 | 3 • बाकी | P0 | वास्तविक template में private preview, revisions, restore, schedule बदलना/रद्द करना और missed jobs की recovery |
 | 4A • बाकी | P0 | पहले sample content से local responsive HTML prototype दिखाएँ। मोबाइल और desktop पर homepage, swipe carousel, Technology, कविता, Stories, Life, About, footer और article preview देखें। Feedback के बाद अमित की स्वीकृति लें। |
@@ -172,3 +172,11 @@ flowchart LR
 
 - **SQL restore सफल** — 19 tables, 270 rows। MariaDB 12.3.4 staging export को स्थानीय MariaDB 12.3.2 में import किया। सभी CHECK TABLE सफल रहे। उसी copy को पुनः dump और import किया। 19/19 tables के row counts और extended checksums दोनों copies में समान मिले। Site URL भी editorlab से मिला।
 - **सीमा** — यह दो स्थानीय restores की तुलना है। चालू server के बदलते rows से snapshot के बाद तुलना नहीं की गई। Backup निजी है।
+
+### 2027-01-02 · `docs/website-progress` · `docs: record staging migration rehearsal and Gutenberg validation`
+
+- **परिवेश** — WordPress 7.2, PHP 8.2.37 और MariaDB 12.3.2 की अलग local copy में staging SQL restore किया। External HTTP और cron को test में बंद रखा। अलग से Docker Desktop client और engine 29.2.1 पर hello-world container सफल चला।
+- **Import** — staging commit `61f64bc` के 8 लेख। 2 published और 6 drafts स्थानीय copy में। दोनों पुराने WordPress drafts का content और status सुरक्षित मिला। आठों लेखों के title, slug, तारीख़, भाषा, excerpt, status और source metadata मिलाए।
+- **परीक्षण** — WordPress parser से save/read round trip और Chrome में WordPress की Gutenberg JavaScript से 46 blocks validate किए। 0 invalid। कविता की line breaks, तीनों chapters का क्रम, PNG/WAV के bytes, gallery, callouts, code, quote, list और video reference जाँचे। दोनों published paths और RSS entries मिलीं। Drafts RSS से बाहर रहे।
+- **Backup** — निजी `editorlab-database-2027-01-01.zip` में मूल staging SQL, restore-report.json और migration-report.json हैं। दोबारा extract करके तीनों files का मूल से मिलान किया। Archive GitHub पर नहीं है। पहले के Astro backup को भी साथ रखें।
+- **आगे की सीमा** — यह आठ लेखों की migration rehearsal है। Final theme के visual layout, chapter navigation, external video playback, legacy redirects और फोन पर वास्तविक authoring की जाँच आगे होगी। Hosted environments में migration या release नहीं की गई।
