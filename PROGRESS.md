@@ -1,6 +1,6 @@
 # amitkyadav.com — योजना और प्रगति
 
-**स्थिति • Phase 4A के तीन स्थानीय डिज़ाइन समीक्षा के लिए तैयार हैं।**
+**स्थिति • Phase 4A के चार स्थानीय डिज़ाइन समीक्षा के लिए तैयार हैं।**
 
 **अगला काम** — अमित से मोबाइल और डेस्कटॉप पर feedback लें। स्पष्ट स्वीकृति के बाद ही Phase 4B शुरू करें।
 
@@ -251,3 +251,10 @@ flowchart LR
 - [The Verge](https://www.theverge.com/) से विषय और खोज, [Craig Mod](https://craigmod.com/) से निजी लेखन, [The Atlantic](https://www.theatlantic.com/world/) से पत्रिका के सेक्शन देखे। [Simon Willison](https://simonwillison.net/) की समयानुसार सूची में दृश्य खोज कम रहेगी और [Josh Comeau](https://www.joshwcomeau.com/) जैसा tutorial केंद्रित ढाँचा दैनिक समाचार के लिए कम उपयुक्त लगा।
 - कसौटियाँ मोबाइल पर लेख मिलने की आसानी, AI प्राथमिकता, द्विभाषी पढ़ना, निजी पहचान, विस्तार, चित्र तैयार करने का काम। एक ही सात लेखों के साथ Chrome में 320, 390, 768, 1024 और 1440 px पर परीक्षण। 390 px पर swipe simulation, search, QA filter, theme और article navigation की जाँच। Compare में तीनों से लेख खुले। असली फोन और पाठक परीक्षण बाकी हैं।
 - C का व्यक्ति काल्पनिक है। B और C के कवर AI से बने हैं। अगले कदम में अमित की पसंद और प्रतिक्रिया लें। तब तक कोई theme implementation या deployment नहीं।
+
+### Phase 4A — Hybrid D समीक्षा के लिए तैयार
+
+- स्थानीय outputs/Compare.html अब D से खुलता है। A, B और C भी उपलब्ध हैं। D.html, D390.png, D1440.png और D-full.png अलग फ़ाइलें हैं।
+- A का लोगो और टाइपोग्राफ़ी, B की सूची और फ़िल्टर, C का कवर और गहरे रंग। कवर का व्यक्ति काल्पनिक है।
+- पाँच Chrome viewport पर जाँच, 390 px पर simulated swipe, हिंदी खोज, AI और QA फ़िल्टर, theme और लेख परीक्षण पास हुए। Compare से चारों विकल्पों में लेख खुले। वास्तविक फ़ोन समीक्षा और अमित का चयन बाकी है।
+- केवल स्थानीय प्रीव्यू और यह GitHub नोट। कोई implementation या deploy नहीं।
