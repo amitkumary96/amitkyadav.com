@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Amit Write
  * Description: Mobile writing shortcuts for the staging editor.
- * Version: 0.1.0
+ * Version: 0.1.1
  */
 namespace AmitWrite;
 
@@ -32,6 +32,17 @@ register_activation_hook(__FILE__, function () {
 add_action('admin_menu', function () {
     add_menu_page('Write', 'Write', 'edit_posts', 'amit-write', __NAMESPACE__ . '\\desk', 'dashicons-edit', 3);
 });
+
+// The hosting assistant opens over the full editor on narrow screens.
+add_action('admin_enqueue_scripts', function ($hook) {
+    $writing = $hook === 'toplevel_page_amit-write'
+        || (in_array($hook, ['post.php', 'post-new.php'], true) && get_current_screen()->post_type === 'post');
+    if ($writing) {
+        wp_dequeue_script('hostinger_chatbot');
+        wp_dequeue_style('hostinger_chatbot');
+        wp_dequeue_style('hostinger_chatbot_vendor');
+    }
+}, PHP_INT_MAX);
 
 function desk() {
     $drafts = get_posts([

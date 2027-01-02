@@ -197,3 +197,8 @@ flowchart LR
 - **Media** — staging fixtures की PNG और WebP फ़ाइलें WordPress media API से upload हुईं। Caption, alt text, inline image, gallery, source और video link reload के बाद सही मिले। Preview width 390 px रही।
 - **Publish** — Hostinger Agent का overlay बंद करने के बाद test post 12 को Gutenberg में publish किया। बिना login के article, homepage और RSS तीनों पर HTTP 200 और test title मिला। Post वापस draft किया।
 - **अगला** — overlay का स्थायी समाधान staging में जाँचें। वास्तविक फ़ोन की gallery picker और keyboard पर अलग user acceptance बाकी है।
+
+### 2027-01-02 · `docs/website-progress` · `fix: keep the staging writing screen clear on mobile`
+
+- **किया** — Amit Write 0.1.1 में केवल Write और post editor screens पर hosting chatbot के assets dequeue किए। Plugin का scope editorlab पर है।
+- **जाँच** — PHP syntax और WordPress update सफल। बिना overlay dismissal के नया browser test चल रहा है।
