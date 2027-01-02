@@ -1,6 +1,6 @@
 # amitkyadav.com — योजना और प्रगति
 
-**स्थिति • Phase 3 का staging परीक्षण पूरा है।** निजी preview, revisions restore और scheduled publishing सत्यापित हैं।
+**स्थिति • Phase 4A शुरू।** Phase 3 के staging परीक्षण पूरे हैं।
 
 **अगला काम** — Phase 4A में sample content के साथ responsive local HTML prototype तैयार करें। Implementation से पहले अमित की समीक्षा लें।
 
@@ -12,7 +12,7 @@
 | 1 • पूरा | P0 | Staging SQL के 19 tables restore किए। स्थानीय WordPress में आठ लेख import हुए और Gutenberg के 46 blocks validate हुए। |
 | 2 • staging परीक्षण पूरा | P0 | आसान login, mobile editor, autosave/recovery, images, captions, gallery, video links, हिंदी और manual publishing |
 | 3 • पूरा | P0 | निजी previews, revision restore, schedule बदलना व रद्द करना, due publication, rollback और isolated missed-event recovery सत्यापित। |
-| 4A • बाकी | P0 | पहले sample content से local responsive HTML prototype दिखाएँ। मोबाइल और desktop पर homepage, swipe carousel, Technology, कविता, Stories, Life, About, footer और article preview देखें। Feedback के बाद अमित की स्वीकृति लें। |
+| 4A • जारी | P0 | पहले sample content से local responsive HTML prototype दिखाएँ। मोबाइल और desktop पर homepage, swipe carousel, Technology, कविता, Stories, Life, About, footer और article preview देखें। Feedback के बाद अमित की स्वीकृति लें। |
 | 4B • बाकी | P0 | स्वीकृत UI को theme में लागू करें, staging पर prototype से मिलाएँ और review लें। |
 | 5 • बाकी | P0 | SEO, redirects, search, RSS, accessibility, performance, automated tests, backup और rollback rehearsal |
 | 6 • बाकी | P1 | Telegram bot से Publish Now, Review, Schedule, Regenerate और Reject। असफल या दोहरे अनुरोध का परीक्षण |
@@ -228,3 +228,9 @@ flowchart LR
 - **Rollback** — post 20 फिर draft है। Anonymous article 404 और REST 401 लौटाते हैं। RSS HTTP 200 में test title नहीं है।
 - **Recovery** — अलग स्थानीय staging database में pending future post की cron entry खोने का परीक्षण किया। उसी event को फिर queue किया। WordPress के native hook ने post प्रकाशित की। दूसरा run सुरक्षित रहा। Entry गायब होने के इस मामले की recovery manual है। सामान्य due events editorlab की नई hPanel job से चलते हैं।
 - **Preview सीमा** — दोनों saved versions और restore का authenticated theme preview जाँचा। Native preview मौजूदा draft पढ़ता है। Telegram से approval जोड़ते समय उसी revision के लिए अलग validation चाहिए।
+
+
+### Phase 4A — स्थानीय डिज़ाइन की शुरुआत
+
+- Staging snapshot से प्रकाशित कविताएँ, फ़ॉन्ट और संपर्क चुने। खाली Life और test fixtures की जगह चिह्नित नमूने रखेंगे।
+- पहले स्थानीय mobile और desktop preview, फिर अमित की मंज़ूरी। कोई deploy या theme edit नहीं।
