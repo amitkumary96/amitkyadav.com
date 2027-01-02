@@ -1,8 +1,8 @@
 # amitkyadav.com — योजना और प्रगति
 
-**स्थिति • Phase 4A शुरू।** Phase 3 के staging परीक्षण पूरे हैं।
+**स्थिति • Phase 4A का स्थानीय प्रोटोटाइप समीक्षा के लिए तैयार है।**
 
-**अगला काम** — Phase 4A में sample content के साथ responsive local HTML prototype तैयार करें। Implementation से पहले अमित की समीक्षा लें।
+**अगला काम** — अमित से मोबाइल और डेस्कटॉप पर feedback लें। स्पष्ट स्वीकृति के बाद ही Phase 4B शुरू करें।
 
 ## स्वीकृत योजना
 
@@ -12,7 +12,7 @@
 | 1 • पूरा | P0 | Staging SQL के 19 tables restore किए। स्थानीय WordPress में आठ लेख import हुए और Gutenberg के 46 blocks validate हुए। |
 | 2 • staging परीक्षण पूरा | P0 | आसान login, mobile editor, autosave/recovery, images, captions, gallery, video links, हिंदी और manual publishing |
 | 3 • पूरा | P0 | निजी previews, revision restore, schedule बदलना व रद्द करना, due publication, rollback और isolated missed-event recovery सत्यापित। |
-| 4A • जारी | P0 | पहले sample content से local responsive HTML prototype दिखाएँ। मोबाइल और desktop पर homepage, swipe carousel, Technology, कविता, Stories, Life, About, footer और article preview देखें। Feedback के बाद अमित की स्वीकृति लें। |
+| 4A • समीक्षा | P0 | पहले sample content से local responsive HTML prototype दिखाएँ। मोबाइल और desktop पर homepage, swipe carousel, Technology, कविता, Stories, Life, About, footer और article preview देखें। Feedback के बाद अमित की स्वीकृति लें। |
 | 4B • बाकी | P0 | स्वीकृत UI को theme में लागू करें, staging पर prototype से मिलाएँ और review लें। |
 | 5 • बाकी | P0 | SEO, redirects, search, RSS, accessibility, performance, automated tests, backup और rollback rehearsal |
 | 6 • बाकी | P1 | Telegram bot से Publish Now, Review, Schedule, Regenerate और Reject। असफल या दोहरे अनुरोध का परीक्षण |
@@ -234,3 +234,12 @@ flowchart LR
 
 - Staging snapshot से प्रकाशित कविताएँ, फ़ॉन्ट और संपर्क चुने। खाली Life और test fixtures की जगह चिह्नित नमूने रखेंगे।
 - पहले स्थानीय mobile और desktop preview, फिर अमित की मंज़ूरी। कोई deploy या theme edit नहीं।
+
+### Phase 4A — पहला इंटरैक्टिव प्रीव्यू
+
+- स्थानीय फाइलें `outputs/Amit.html` (offline, embedded fonts and images), `390.png`, `1440.png`, `full.png`, `poem.png`। दूसरे लैपटॉप पर प्रीव्यू के लिए केवल HTML कॉपी करें। GitHub पर सिर्फ़ प्रगति दर्ज है।
+- HTML SHA-256 `E518C53499AA98ACDEEF12043BD13B5FA4704A06BA95AE4EC6C0BAA65DD08F3A`।
+- [Simon Willison](https://simonwillison.net/) के तकनीकी लेख, [Craig Mod](https://craigmod.com/) के व्यक्तिगत लेखन और [W3C carousel guidance](https://www.w3.org/WAI/tutorials/carousels/) का अध्ययन किया। पहले AI लेख, फिर तीन अन्य सेक्शन के चित्र और सार। ऑटो-प्ले बंद है।
+- मूल पाठ “रात और तुम” और “जो सोया नहीं” staging snapshot से हैं। पहले शीर्षक का प्रदर्शन देवनागरी में है। पाँच अन्य लेख और About का परिचय नमूने हैं। चित्र AI से बने हैं। RSS केवल स्थानीय उदाहरण है।
+- Chrome/Playwright में 320, 390, 768, 1024 और 1440 px पर carousel controls, keyboard, हिंदी search, QA filter, dark mode toggle और सभी सात लेखों व सेक्शनों की चौड़ाई जाँची। 390 px पर simulated swipe भी पास हुआ। असली फ़ोन पर समीक्षा बाकी है।
+- कोई साइट, CMS, theme या deployment नहीं बदला। अगले review में Life के लिए वास्तविक वीडियो लिंक और About का पाठ भी तय करें।
