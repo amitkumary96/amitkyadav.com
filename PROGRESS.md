@@ -1,8 +1,8 @@
 # amitkyadav.com — योजना और प्रगति
 
-**स्थिति • Phase 4B.1 जारी।** D2.1 content contract का पहला संस्करण और local metadata backfill rehearsal पास।
+**स्थिति • Phase 4B.1 का लोकल परीक्षण पूरा।** आठ Astro आइटम, मीडिया और Gutenberg revision restore सत्यापित।
 
-**अगला काम** — feature/d21-content-contract पर full fixture, media और Gutenberg revision regression पूरा करें।
+**अगला काम** — Phase 4B.2 के भाषा और प्रकाशन नियम।
 
 ## स्वीकृत योजना
 
@@ -332,3 +332,12 @@ Resume from this docs branch and the existing verified local backup. Phase 4B.0 
 - Fresh network-isolated PHP 8.4 clone lab42 imported the verified editorlab SQL. The backfill found five unmarked posts and applied zero changes. Six repository fixtures were then seeded locally, including two poems, one Roman Hindi draft and three story chapters. Applied six metadata records, then zero on rerun. Core post data, whitespace, date, status, categories and permalink settings matched before and after. Anonymous REST kept drafts and private fields hidden. Chapter sequence verified. An author edit blocked the old manifest and was still flagged after dry-run refresh.
 - Source: core post fields plus Astro path, language and series metadata. Manifest ties a stable path to an existing post ID, checksum and same-database featured attachment ID. Full Astro ingestion, cross-environment media remapping and all-eight fixture media/Gutenberg revision regression are still open. Hostinger onboarding emits a PHP 8.4 deprecation warning on the clone. Bootstrap diagnostics are routed away from the JSON manifest.
 - Same-machine rerun evidence lives under work/private-4b. The original SQL and TAR are reusable and were not modified. Locally run only in a separate network-isolated clone. Phase 4B.1 remains open for the full content fixture matrix.
+
+### Phase 4B.1 • Full local Astro and Gutenberg rehearsal
+
+- Restored the existing editorlab archive and SQL into a fresh trial database for a loopback-only WordPress 7.2 run. Browser DNS was limited to loopback and WordPress external HTTP and cron were disabled. Native PHP 8.2.37 / MariaDB 12.3.2 was used for the browser rehearsal. The earlier isolated PHP 8.4 run remains documented above.
+- Imported the eight items from the archived Astro snapshot, including both published poems, all six drafts and all three ordered chapters. The local fixture importer reused the existing category slugs to avoid poet-2. Confirmed the two legacy poem paths, source dates, stanza breaks and two-item imported RSS scope. Kept the existing draft content.
+- Cover PNG and WAV source/copy hashes matched. Both served over local HTTP. The PNG generated derivative sizes. Checked gallery, alt text, captions, code, callouts and the embedded video reference in the fixture markup. External video playback and frontend OG output were outside the local checks.
+- D2.1 metadata backfill applied eight records and zero on rerun. The before/after snapshot matched for core content, status, dates, category, thumbnail and permalink settings. Anonymous REST kept the drafts and private metadata hidden. Earlier stale-manifest conflict check remains valid.
+- Chrome/Gutenberg reopened all eight imported posts and validated 46 blocks. On the component reference draft, saved two title revisions, reopened the editor, restored an earlier version through the native WordPress Revisions screen and confirmed content bytes and draft status were preserved.
+- Feature branch checkpoint 4d35d76 accepts a loopback database with a port. Same-machine scripts work/complete41.cjs and work/browser-complete41.cjs plus work/private-4b/matrix.json preserve test evidence. No archive or credentials committed. Phase 4B.1 local acceptance complete. Next planned section is 4B.2 language pairing and publication rules.
