@@ -1,0 +1,181 @@
+# amitkyadav.com • D2.1 execution checklist
+
+**Planning snapshot 2027-01-02 · owner Amit · execution not started**
+
+Read this with [PROGRESS.md](PROGRESS.md) on [docs/website-progress](https://github.com/amitkumary96/amitkyadav.com/tree/docs/website-progress). This checklist supersedes earlier tool shortlists and rough time estimates. D2 is the chosen direction. D2.1 is the review reference. No approval to implement, install, deploy, send messages, merge or migrate is implied by these notes.
+
+**Next action after Amit says start** — 4B.0 read-only preflight. First prove a safe PHP path, data isolation and rollback. Code work can proceed locally if the host is blocked. No write on a shared setting. No production or dramawala.com operation. Budget ₹0 incremental. Stop before any paid dependency, broader scope or model change and explain the decision to Amit.
+
+## 1 · Evidence and handoff
+
+- [x] P01 Read prior phases and inspect [Amit Write](amit-write/amit-write.php), local migration script, staging snapshot, D2.1 references and the four [workflow definitions](.github/workflows). Reviewed official references below.
+- [x] P02 Select tools, define boundaries, tests, fallbacks and release order. Future checkboxes require evidence.
+- [ ] P03 Confirm D2.1 interactions on the owner's phone and record changes before visual sign-off. Approval of staging strategy is separate from permission to start.
+- [ ] P04 Before coding, check out a clean code worktree from an identified commit containing Amit Write. This planning directory is not a Git checkout. Make a non-deploying feature branch such as feature/d21-staging. Inspect workflow filters again before first push. Never push master or staging, dispatch publish/sync, or merge the documentation PR as a shortcut.
+
+**What exists.** Staging Astro is at the staging root. The separate WordPress installation is at `https://staging.amitkyadav.com/editorlab/`. Earlier records show WP 7.2, PHP 8.2.37, MariaDB 12.3.4, Amit Write 0.1.2. Local MariaDB 12.3.2 restore passed 19 tables / 270 rows. The local migration rehearsal validated 46 blocks across eight source items, two published poems and six drafts. These are historical counts, not today's staging inventory. Mobile editor, preview, revisions and due publishing were exercised. Exact publication lag and automatic repair of a lost event remain unverified. No current hPanel settings were inspected during this planning pass.
+
+**Portable reference.** Copy the standalone HTML privately to another laptop if needed. GitHub contains the plan, not the offline binaries or backups. Current files relative to the original workspace:
+
+| File | SHA-256 |
+|---|---|
+| outputs/D21.html | 5F374E4929D2B5B6FA8DD20E60D42ECAB7DB2B30A2E8A0922C4ACED408039839 |
+| outputs/Compare-D21.html | D9E9706EE8BBA336253F1CD332338FB058F0EA67919DE33C8D8720EF9F4C0C51 |
+
+Use D21-home390.png, D21-home1440.png, D21-poem*, D21-lab* and D21-hindi* for visual checks. Recreate the layout in WordPress. Do not ship inline base64 assets, fake dates, generated portraits presented as Amit, sample articles, test credentials or the public translation lab. Before another laptop takes over, record the approved visual baseline in the code branch with cleared assets or transfer these files privately and verify hashes.
+
+**Per change.** Fetch both docs at the branch head. Compare local files before editing. Preserve other changes. Record the code commit ID, affected check IDs, test result, rollback package, blocker, next action and suggested effort in PROGRESS.md. Tick here only after passing. Use the current file SHA for GitHub writes and read both files back. Mirror both in local outputs/. If interrupted, compare GitHub and local evidence. Mark an unpushed update pending. Never upload SQL, uploads, secrets, browser sessions, environment files, private backups or access links. No background sync exists.
+
+## 2 · Architecture and tool decisions
+
+```mermaid
+flowchart LR
+  A[Phone • Gutenberg] --> B[WordPress posts and revisions]
+  W[Local research worker] -->|draft only| P[Editorial plugin]
+  T[Telegram • approved action] --> P
+  P --> B
+  B --> C[Scheduled event or immediate publication]
+  C --> D[Theme • lists • feed • sitemap • search]
+  G[GitHub code] --> H[Local build and tests]
+  H --> I[Reviewed theme and plugin ZIPs]
+  I --> J[Staging editorlab only]
+```
+
+One WordPress installation per environment. One editorial store. GitHub carries code and docs. Publishing an article never triggers an Astro build. Keep the existing Astro tree available for rollback. No changes to shared registrars, DNS, account PHP, parent rewrite rules, shared caches, shared credentials or sibling databases.
+
+| Area | Decision | Constraint / alternative |
+|---|---|---|
+| Runtime | WP 7.2 line with verified maintenance patch, core Gutenberg, PHP 8.4 supported patch, existing staging MariaDB | Verify real web runtime and plugins first. No standalone Gutenberg plugin, server Node or database upgrade. |
+| Theme | Custom block theme amit-journal, theme.json v3, style.css, templates/index.html, parts, patterns, editor styles, CSS variables, plain JS | Native buttons and CSS scroll snap, no autoplay, no builder, Tailwind or carousel library. File templates can be overridden by DB customizations. Export or reconcile them before a release. |
+| Domain logic | Modular amit-editorial plugin for metadata, routing, blocks, translation pairs, preview rules and search. Keep Amit Write shortcuts separate. | Its existing hardcoded editorlab guard is intentional. Keep it until an explicit per-environment allowlist is tested. Never remove the guard globally. Disable duplicate language filters. |
+| Build | Existing Node 24 LTS locally, npm lockfile and npm ci. Plain WP-provided editor APIs, block.json API v3 and PHP render files. No JSX build required initially. | Local Node detected 24.22.3 and Playwright core 1.66.1. Pin matching runner/browser builds before tests. No change to Astro Node 22 workflows. |
+| QA | Local isolated WP clone, PHP lint, PHPUnit 12.5 for plain PHP rules on 8.4, Playwright, axe-core, Chrome Lighthouse | PHP, Composer and Ollama were not found on PATH in planning. Check existing portable binaries. Docker CLI exists, engine readiness and images must be checked. Pin compatible versions and digests in the first setup commit. Avoid new global installs. Use portable PHP or a pinned local container. |
+| Layout and media | Verify existing Literata, Plex Sans and Devanagari font identities, weights, shaping and redistribution licenses. Self-host WOFF2, inline original SVG controls. Core responsive attachments with WebP/JPEG. | AVIF only after thumbnail generation passes. No arbitrary SVG uploads. Do not load Instagram trackers on first paint. Use a poster and source link when embedding is unavailable. |
+| Delivery | Versioned ZIP for each component, SHA-256 manifest, staged via authenticated WP admin at the exact path. No new broad Hostinger connector needed. | If admin upload fails, check limits and use only a verified path-restricted file manager. No root FTPS sync. A separate change is required for any unattended deploy. |
+
+## 3 · Phase 4B in dependency order
+
+### 4B.0 • Preflight and isolation — first work package
+
+- [ ] G01 Record branch SHA, current theme and plugin versions, WP Site Health, exact home/siteurl, HTTPS and redirect path, folder mapping, independent database identity/prefix, cron list, timezone, robots/noindex, cache layers and recent error counts. Never log passwords. Confirm staging origin and path before each write. Stop on redirects outside editorlab.
+- [ ] G02 Check editorlab disk/inodes, memory, file and POST sizes, request timeout, PHP workers, extensions including mysqli, curl, mbstring, intl, GD/Imagick, fileinfo and ZIP, REST permalinks, loopback, scheduled calls, ability to upload and roll back. Plan quotas may be shared. Do not load-test the shared host. Record unavailable metrics as unknown.
+- [ ] G03 Create fresh dated private SQL + files including uploads, hidden config, plugins and theme. Verify checksums and restore to an offline clone with mail, external requests, analytics, scheduled events and webhooks disabled. Match table counts, sample media, published/draft state and admin access. Keep previous theme and ZIPs ready. Never assume the Phase 1 copy includes later work.
+- [ ] G04 PHP 8.2 upstream support ended 31 Dec 2026. Confirm actual runtime or documented vendor coverage. Test 8.4 on the clone first. With staging execution authorized, use only a proven editorlab folder override if required. Preserve the original local .htaccess contents including rewrite rules. Hostinger documents a folder handler but does not carry over PHP options/extensions. Check web Site Health again, not just CLI. Verify login, upload, REST, preview, feed, cron, no fatal errors. Restore only the saved folder configuration on failure. If isolation cannot be proved, stay local and ask Hostinger about scope.
+- [ ] G05 Confirm current access restrictions and noindex. Noindex does not restrict visitors. Preserve private draft authorization. Check that any staging access gate allows the legitimate cron path without exposing admin. No public debug logs. Confirm the previously visible staging credential was replaced privately before privileged sessions.
+- [ ] G06 Record a pass/fail table and package size limits. A failed host gate blocks deployment, not independent local work.
+
+### 4B.1 • Content contract and migration tests
+
+- [ ] C01 Standard posts, one required primary category engineer / poet / story / life. Display Technology / Poetry / Stories / Life. Use separate topic taxonomy for AI, tools, engineering, QA, tutorials. Do not let extra topics change permalinks. Pages for About and static content. Contact in footer. Add sections via a validated registry, labels and feature flags.
+- [ ] C02 Register typed, sanitized post meta with authorization and revision support as appropriate. Store language, translation group, source version and review state, Roman override, series and chapter order, sources with dates, original media URL, audio attachment, pin rank and optional summary. Keep core title, excerpt, author, thumbnail, dates and status. Use attachment IDs and environment URL helpers. Keep private fields out of anonymous REST responses. Never use a nonce as authorization.
+- [ ] C03 Backfill from astro_path, astro_lang, series_name and series_order. Preserve astro_source privately. Preserve legacy hi-Latn separately from English. Do not run the old migration script directly on a live DB. It assumes a category/slug layout and changes permalink settings. Dry-run a manifest keyed by stable path, source checksum and attachment ID mapping. Rerun without duplicating records. Report conflicts rather than overwriting newer edits.
+- [ ] C04 Confirm the two poems /poet/rat-aur-tum/ and /poet/jo-soya-nahi/ retain title, body, whitespace and date. Verify six drafts stay private, chapters 1–3 stay ordered, audio, gallery, alt text, captions, code, callout, OG and video links survive. Validate Gutenberg save/reopen and revision restore. No test fixture goes live.
+
+### 4B.2 • Languages and publishing
+
+- [ ] L01 Two linked WP posts for independent Hindi/English editorial versions. Use a group UUID with one active post per language, validate reciprocal links, concurrent creation, trash and restore. Enforce uniqueness with a small mapping table keyed by group + language and unique post ID if concurrent writers can create pairs. No full-site auto-translation. Avoid depending on the paid Polylang Site Editor navigation workflow. Core translation strings + editable labels, no paid plugin.
+- [ ] L02 Preserve public legacy paths first. For new articles use /technology/slug/ and /hi/technology/slug/ as the first fixtures. Give translated records distinct internal slugs, resolve public path through an explicit mapping and test collisions against pages, feeds, paging, canonical redirects and previews. Rewrite only within the WP base. Flush once on registration changes. Never rewrite the staging root. Use separate self-canonicals, reciprocal hreflang only for published equivalents. Roman Hindi is a reading mode, not a duplicate indexed article.
+- [ ] L03 UI locale independent of article language. Technology defaults English, Poetry Hindi, Life and Stories explicit author choice. Port and test the existing ScriptToggle/transliterate rules for Devanagari to Roman, preserving inline elements, code, line breaks and links. Add manual overrides. Test रात / raat / rat and both poems. English meaning is a separate reviewed work. No automatic translation of poetry by default.
+- [ ] L04 Author writes original → optional separate draft → edit → authenticated same-theme preview of each version / both → approve → publish original or release approved pair. The original can publish alone. Tie review to source and target content fingerprints including title, blocks, media, categories and metadata. Stale or restored content requires review. Keep the last approved public translation until replaced or explicitly withdrawn. Never expose a pending draft in switchers, OG, search, feeds or sitemaps. Pair release checks both before publishing and reconciles partial failure with a clear status. Do not promise atomic dual publication.
+- [ ] L05 Native Gutenberg save, autosave, preview and revisions remain the manual path. Keep a clear preview step before final confirmation and verify it references the latest saved content. Use the same validation for mobile and approved bot actions. Check role capabilities and ownership. Schedule via native future posts in UTC, display Asia/Kolkata, verify site timezone before any change. Preserve existing one-minute job. Do not disable page-triggered cron until the scheduled path has passed separate checks.
+
+### 4B.3 • D2.1 screens
+
+- [ ] U01 Extract D2.1 tokens for warm paper, deep teal, accent, spacing, radii, light/dark modes and editorial fonts. Header, mobile menu, locale, theme, author, footer, social, contact and search. Use approved photo or initials. No dead buttons, placeholders, false dates or empty sections.
+- [ ] U02 Dynamic home. Pinned eligible post then newest AI fallback then newest eligible post. Maximum four features, explicit previous/next, swipe, keyboard, meaningful labels, no autoplay. Two other recent AI items and a distinct poetry area. Six more items then URL-backed pagination. Deduplicate by translation group within the default page, deterministic order by date then ID. Explicit topic filters return all matching posts. Test 0, 1, 3 and many posts and very long titles.
+- [ ] U03 Single post template with author, real published and materially updated dates, summary, reading time from cleaned language-specific text, share/copy canonical link, related posts and previous/next. Reading progress, text size, saved posts and position are optional local preferences with a storage-denied fallback. No admin or private content stored. No cross-device reader sync. Use native Web Share only when available. Restore filters and scroll on Back.
+- [ ] U04 Poetry line breaks, reviewed language modes and author recording via core audio. Device voice optional and clearly labelled. Stories with accessible chapter index, missing chapter fallback and continue reading. Life with lazy gallery, zoom, caption, source link and optional click-to-load embed. AI with takeaways, citations and correction date. QA with escaped code, copy and long-line scrolling. Auto table of contents only for long structured articles.
+- [ ] U05 Archive by date, filters, saved, search, About, privacy information, 404, loading/error/no results, broken covers and offline feedback. Keep newsletter hidden until Phase 9. Public pages must work without JS for reading and navigation.
+- [ ] U06 Search starts with a server-rendered GET page and bounded WP REST enhancement, paginated WP queries and normalized public title/alias/topic matching. Exact token handling for AI and QA, not substring search. Normalize Unicode, support curated Hindi/Roman aliases. Provide a non-JS form. No full-content download on first paint. Test AI excludes Chai/train, raat finds रात और तुम, Hindi spelling variants and unpublish. If query latency misses budget on local 2,000-post fixtures, use a rebuildable indexed token table with visibility rechecks. MiniSearch stays deferred because its index lives in memory.
+
+### 4B.4 • Local validation and authorized staging delivery
+
+- [ ] D01 Run isolated tests and build allowlisted archives excluding dependencies, secrets, debug logs, SQL and sample data. Verify paths and hashes. Compare theme options and existing Site Editor DB overrides. Package only the new theme and necessary plugins. Start schema changes additive and reversible.
+- [ ] D02 After G01–G06 and local acceptance, install inactive packages inside editorlab only. Enable dependency plugin first, preview theme then activate on staging. Verify paths, admin health and cache. On errors revert to the previous theme then previous compatible plugins. Preserve new author content. Do not blindly restore a stale DB over edits.
+- [ ] D03 Repeat Phase 2 and 3 with a disposable staging post. Mobile keyboard, gallery picker, caption, draft, autosave, interruption, preview, edit, publish, withdraw, restore, schedule, change time, cancel. Verify anonymous article, home, search, REST, RSS and cache before/after. Take timestamps. Confirm missed task recovery with a clone, not by disabling host cron. Remove test visibility, log outcomes, obtain owner review.
+
+## 4 · Phase 5 release checks
+
+| ID | Exit condition and failure action |
+|---|---|
+| Q1 | Playwright on 320/390/768/1024/1440, Chromium, WebKit and Firefox where available. Compare both themes, key pages and Hindi line wraps to approved screenshots. Actual phone keyboard, gallery, share, zoom, landscape and back gestures require owner device evidence. |
+| Q2 | WCAG 2.2 AA goal. axe-core plus keyboard, focus return, Escape, skip link, TalkBack or VoiceOver, 200% zoom, reduced motion, alt text and contrasting images. Aim 44×44 CSS px touch targets as a design choice. Automated checks alone cannot certify accessibility. |
+| Q3 | Three repeatable mobile Lighthouse runs on representative routes, record median, device and cache state. Aim 95+ per applicable category. Staging noindex is intentional. Evaluate indexing on an isolated release fixture. Field p75 goals LCP ≤2.5s, INP ≤200ms, CLS ≤0.1 only after real traffic. Size images, eager lead, lazy below fold, defer nonessential JS. |
+| Q4 | Test stale page and withdrawal. First use uncached baseline. Inspect existing LiteSpeed/CDN before enabling anything. Exclude admin, previews, logged-in pages, private REST, schedule routes and feeds from shared caching. Separate locale variants. Purge only affected editorlab URLs on changes. No shared server purge. |
+| Q5 | Inventory canonical paths, tags, series, /engineer/, /poet/, /story/, /life/, /rss.xml, media, about, archive, contact and 404. Same URL where possible, otherwise one-hop permanent redirects to the corresponding equivalent. Test sitemap, both language links, OG, structured article data and feeds. Keep drafts out. No global robots change. |
+| Q6 | Timed rollback rehearsal on a clone. Include file manifest, DB backup, expected counts, media hashes, old theme, change journal and recheck latest content. For three scheduled tests target no early publication and verify by 120 seconds after due. Measure actual delay, alert on failure. This is a proposed threshold. |
+
+- [ ] Q1 functional and visual evidence
+- [ ] Q2 accessibility evidence
+- [ ] Q3 performance baseline
+- [ ] Q4 cache isolation and invalidation
+- [ ] Q5 URL and visibility matrix
+- [ ] Q6 backup, rollback and schedule evidence
+
+**Production remains out of scope.** A future owner-authorized release needs a separate plan after observing the then-current source. Rehearse importing only the authoritative content and approved media into a clean target. Freeze edits briefly or reconcile deltas by checksum. Never promote staging SQL, test uploads, staging account data, cron jobs or API keys. Hostinger staging Publish replaces live files and DB. Do not use it for this separate Astro/WordPress setup. Preserve the old deployment, isolate nested directories, migrate serialized settings with scoped WP-CLI dry-run only if available. Confirm approvals, switch control, URL checks and rollback before cutover. The old 2–4 hour estimate is not a commitment.
+
+## 5 · Later phases and cost boundaries
+
+- [ ] 6A Telegram Bot API via separate staging bot and HTTPS webhook on the plugin. No public deployment during planning. A private owner chat ID and user ID, secret header, random short opaque callback IDs within 64 bytes, expiry and capability checks are mandatory. Never send credentials in URLs to the reader. Preview link requires WP sign-in. Acknowledge taps quickly, deduplicate update ID and atomically claim one action for the exact fingerprint. Webhook and polling are alternatives. Telegram retains pending updates for at most 24 hours, so store the durable decision state in WP.
+- [ ] 6B State machine draft → in review → approved now / scheduled / rejected / superseded → published or failed. Provide Publish Now, Review, Schedule via date/time buttons and preset, Regenerate and Reject. Display IST and UTC. Confirmation for ambiguous custom time. On edits invalidate approval and move an approved future item back to draft before it can publish. A plugin-owned scheduled action must revalidate at execution before invoking the common publish service. Do not leave an independent core future event for that bot draft. Test retries, races, changed terms/media, expired buttons, duplicate schedule and missing event. Use unique event args, reconciliation and bounded retries, then manual alert. Report success only after anonymous URL verification. Manual publishing remains independent if Telegram fails.
+- [ ] 7A Research via approved official feeds, e.g. OpenAI, Google and model project release feeds only after feed and reuse checks. Validate original URLs and dates, source attribution and duplicates by canonical URL + topic. Allowlist HTTPS sources, limit redirects, size and duration, treat retrieved content as untrusted text. No arbitrary tool actions from feeds. One lead draft per day maximum. Skip weak or unverified news. Publish only after review.
+- [ ] 7B Selected zero-fee experiment: Node 24 worker under Windows Task Scheduler on owner's machine, local Ollama with Qwen3 4B as first candidate. Keep service loopback only. Fetch jobs outbound over HTTPS with revocable, draft-only WP integration credentials. No admin key. Machine reports 16 GiB RAM, model download around 2.5 GB, runtime memory and speed untested. Benchmark Hindi, source fidelity, 10 representative drafts and cold start before adopting. Reject unsupported claims and regressions. Pin accepted model digest. If offline queue for next start and expire stale news. No always-on free inference guarantee. Without a reliable worker use curated source links and manual drafting. No paid fallback.
+- [ ] 7C Translation adapter uses the same private draft path. Offer side-by-side review, no automatic publication. Original and translation revisions independent. Permit manual translation with no model installed. Do not silently upload unpublished text to hosted AI.
+- [ ] 8 Measure readership using aggregated data only after approval. Define reach metric and timezone first, compare equivalent days and topics. Do not hardcode 07:00 as an optimum. No external tracking by default.
+- [ ] 9 RSS first. Brevo free tier only as an optional later mail adapter, currently 300 sends per day, no rollover. Confirm actual account eligibility, branding, domain verification, sender authentication, consent, unsubscribe, suppression and quota before use. Domain changes require separate scope. No live form or addresses during staging. If quota or permissions fail retain RSS and hide signup.
+
+## 6 · Low-token execution protocol
+
+Use one task ID per bounded change. Read only that section, current progress and touched source files. Reuse the same five viewports, eight migration cases and compact logs. Parallelize read-only tests and independent UI tasks. Serialize schema edits, deployment, scheduled test posts and GitHub doc writes. Start with the lower-cost available model for inventories, documentation, CSS, fixtures and repeatable tests. Before switching to higher reasoning for routing, concurrent approvals, migration or rollback, tell Amit the concrete risk and wait for his model choice. No automatic switch. If a validation fails, make one reasoned fix, rerun the focused check and record any unresolved issue before expanding scope.
+
+**Record format**
+
+| Date | Task ID | Code SHA / package | Test and evidence | Rollback | Pending / next |
+|---|---|---|---|---|---|
+| 2027-01-02 | P01–P02 | Docs only | Sources and local records checked | No runtime change | Await explicit start, then G01 |
+
+## 7 · Official references checked 2027-01-02
+
+Recheck volatile versions, free quotas and actual plan limits at the relevant gate. The next person need not repeat the entire survey.
+
+- [PHP end of life](https://www.php.net/eol.php)
+- [Supported branches](https://www.php.net/supported-versions.php)
+- [WP requirements](https://wordpress.org/about/requirements/)
+- [Compatibility matrix](https://make.wordpress.org/core/handbook/references/php-compatibility-and-wordpress-versions/)
+- [Release archive](https://wordpress.org/download/releases/)
+- [Hostinger subfolder PHP](https://www.hostinger.com/support/4047803-how-to-change-the-php-version-for-subfolders-or-subdomains-in-hostinger/)
+- [Resource usage](https://www.hostinger.com/support/2436138-how-to-check-resource-usage-in-hostinger/)
+- [Staging overwrite](https://www.hostinger.com/support/5720286-how-to-create-a-wordpress-staging-environment-in-hostinger/)
+- [Backups](https://developer.wordpress.org/advanced-administration/security/backup/)
+- [Theme files](https://developer.wordpress.org/themes/core-concepts/theme-structure/)
+- [Template precedence](https://developer.wordpress.org/themes/templates/templates/)
+- [Theme JSON v3](https://developer.wordpress.org/block-editor/reference-guides/theme-json-reference/theme-json-living/)
+- [Block metadata](https://developer.wordpress.org/block-editor/reference-guides/block-api/block-metadata/)
+- [Revisioned meta](https://developer.wordpress.org/reference/functions/register_meta/)
+- [REST fields](https://developer.wordpress.org/rest-api/extending-the-rest-api/modifying-responses/)
+- [Nonces and permissions](https://developer.wordpress.org/apis/security/nonces/)
+- [REST auth](https://developer.wordpress.org/rest-api/using-the-rest-api/authentication/)
+- [Rewrite rules](https://developer.wordpress.org/reference/functions/add_rewrite_rule/)
+- [Polylang Pro workflow](https://polylang.pro/documentation/support/guides/multilingual-navigation-site-editor/)
+- [Multilingual URLs](https://developers.google.com/search/docs/specialty/international/localized-versions)
+- [Noindex](https://developers.google.com/search/docs/crawling-indexing/block-indexing)
+- [URL changes](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes)
+- [WP query](https://developer.wordpress.org/reference/classes/wp_query/)
+- [MiniSearch](https://github.com/lucaong/minisearch)
+- [Images](https://make.wordpress.org/core/2024/02/23/wordpress-6-5-adds-avif-support/)
+- [Cache options](https://docs.litespeedtech.com/lscache/lscwp/cache/)
+- [WP cron](https://developer.wordpress.org/plugins/cron/hooking-wp-cron-into-the-system-task-scheduler/)
+- [Event deduplication](https://developer.wordpress.org/reference/functions/wp_schedule_single_event/)
+- [WP-CLI dry run](https://developer.wordpress.org/cli/commands/search-replace/)
+- [Branch triggers](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow)
+- [Node LTS](https://nodejs.org/en/about/previous-releases)
+- [PHPUnit](https://phpunit.de/supported-versions.html)
+- [Playwright and axe](https://playwright.dev/docs/accessibility-testing)
+- [WCAG](https://www.w3.org/TR/WCAG22/)
+- [Core Web Vitals](https://web.dev/articles/vitals)
+- [Telegram API](https://core.telegram.org/bots/api)
+- [Safe HTTP](https://developer.wordpress.org/reference/functions/wp_safe_remote_get/)
+- [Model card](https://huggingface.co/Qwen/Qwen3-4B)
+- [Ollama package](https://ollama.com/library/qwen3:4b)
+- [Ollama settings](https://docs.ollama.com/faq)
+- [Mail quota](https://help.brevo.com/hc/en-us/articles/208580669-FAQs-What-are-the-limits-of-the-Free-plan)
