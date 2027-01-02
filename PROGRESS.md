@@ -1,6 +1,6 @@
 # amitkyadav.com — योजना और प्रगति
 
-**स्थिति • Phase 1 का staging rehearsal पूरा है।** Gutenberg और WordPress 7.2 की स्थानीय staging copy पर recovery और migration tests सफल रहे। Hosted editorlab में sample import नहीं किया गया।
+**स्थिति • Phase 2 जारी है।** केवल staging editorlab में मोबाइल publishing का परीक्षण।
 
 **अगला काम** — Phase 2 में staging पर मोबाइल से login, gallery upload, draft recovery और manual publishing का परीक्षण करें। Theme और plugin बनाते समय series navigation, language switch, legacy redirects और video playback अलग से जाँचें।
 
@@ -10,7 +10,7 @@
 |---|---|---|
 | 0 • पूरा | P0 | Gutenberg स्वीकृत। फ़ोन के keyboard और gallery upload की regression जाँच Phase 2 में करें। |
 | 1 • पूरा | P0 | Staging SQL के 19 tables restore किए। स्थानीय WordPress में आठ लेख import हुए और Gutenberg के 46 blocks validate हुए। |
-| 2 • बाकी | P0 | आसान login, mobile editor, autosave/recovery, images, captions, gallery, video links, हिंदी और manual publishing |
+| 2 • जारी | P0 | आसान login, mobile editor, autosave/recovery, images, captions, gallery, video links, हिंदी और manual publishing |
 | 3 • बाकी | P0 | वास्तविक template में private preview, revisions, restore, schedule बदलना/रद्द करना और missed jobs की recovery |
 | 4A • बाकी | P0 | पहले sample content से local responsive HTML prototype दिखाएँ। मोबाइल और desktop पर homepage, swipe carousel, Technology, कविता, Stories, Life, About, footer और article preview देखें। Feedback के बाद अमित की स्वीकृति लें। |
 | 4B • बाकी | P0 | स्वीकृत UI को theme में लागू करें, staging पर prototype से मिलाएँ और review लें। |
@@ -180,3 +180,8 @@ flowchart LR
 - **परीक्षण** — WordPress parser से save/read round trip और Chrome में WordPress की Gutenberg JavaScript से 46 blocks validate किए। 0 invalid। कविता की line breaks, तीनों chapters का क्रम, PNG/WAV के bytes, gallery, callouts, code, quote, list और video reference जाँचे। दोनों published paths और RSS entries मिलीं। Drafts RSS से बाहर रहे।
 - **Backup** — निजी `editorlab-database-2027-01-01.zip` में मूल staging SQL, restore-report.json और migration-report.json हैं। दोबारा extract करके तीनों files का मूल से मिलान किया। Archive GitHub पर नहीं है। पहले के Astro backup को भी साथ रखें।
 - **आगे की सीमा** — यह आठ लेखों की migration rehearsal है। Final theme के visual layout, chapter navigation, external video playback, legacy redirects और फोन पर वास्तविक authoring की जाँच आगे होगी। Hosted environments में migration या release नहीं की गई।
+
+### 2027-01-02 · `docs/website-progress` · `docs: start staging mobile publishing checks`
+
+- **दायरा** — mobile login, article type, हिंदी, media upload, gallery, caption, video link, draft recovery, preview और publish की जाँच केवल editorlab में। Test post को अंत में draft करें।
+- **मॉडल** — यदि अगले हिस्से के लिए छोटा मॉडल पर्याप्त हो, अमित को नाम बताकर उनके बदलने तक रुकें।
