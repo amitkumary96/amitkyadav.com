@@ -185,3 +185,8 @@ flowchart LR
 
 - **दायरा** — mobile login, article type, हिंदी, media upload, gallery, caption, video link, draft recovery, preview और publish की जाँच केवल editorlab में। Test post को अंत में draft करें।
 - **मॉडल** — यदि अगले हिस्से के लिए छोटा मॉडल पर्याप्त हो, अमित को नाम बताकर उनके बदलने तक रुकें।
+
+### 2027-01-02 · `docs/website-progress` · `feat: add staging-only Gutenberg writing shortcuts`
+
+- **किया** — editorlab तक सीमित Amit Write plugin में चार category shortcuts, हाल के draft और मूल Gutenberg editor जोड़े। स्रोत `amit-write/` में है।
+- **जाँच** — staging पर plugin सक्रिय हुआ। 390 px browser में Write खुला और Technology से नया draft सही category के साथ सेव हुआ। आगे media, recovery, preview, publish और rollback जाँचें।
