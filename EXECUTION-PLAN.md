@@ -1,6 +1,6 @@
 # amitkyadav.com • D2.1 execution checklist
 
-**Execution status** — 4B.0 authorized and started. G01/G02 partial. G03–G06 pending.
+**Execution status** — 4B.0 local restore and scoped PHP test complete. Staging deployment checks remain open as recorded below.
 
 Read this with [PROGRESS.md](PROGRESS.md) on [docs/website-progress](https://github.com/amitkumary96/amitkyadav.com/tree/docs/website-progress). This checklist supersedes earlier tool shortlists and rough time estimates. D2 is the chosen direction. D2.1 is the review reference. No approval to implement, install, deploy, send messages, merge or migrate is implied by these notes.
 
@@ -59,7 +59,7 @@ One WordPress installation per environment. One editorial store. GitHub carries 
 
 - [ ] G01 Record branch SHA, current theme and plugin versions, WP Site Health, exact home/siteurl, HTTPS and redirect path, folder mapping, independent database identity/prefix, cron list, timezone, robots/noindex, cache layers and recent error counts. Never log passwords. Confirm staging origin and path before each write. Stop on redirects outside editorlab.
 - [ ] G02 Check editorlab disk/inodes, memory, file and POST sizes, request timeout, PHP workers, extensions including mysqli, curl, mbstring, intl, GD/Imagick, fileinfo and ZIP, REST permalinks, loopback, scheduled calls, ability to upload and roll back. Plan quotas may be shared. Do not load-test the shared host. Record unavailable metrics as unknown.
-- [ ] G03 Create fresh dated private SQL + files including uploads, hidden config, plugins and theme. Verify checksums and restore to an offline clone with mail, external requests, analytics, scheduled events and webhooks disabled. Match table counts, sample media, published/draft state and admin access. Keep previous theme and ZIPs ready. Never assume the Phase 1 copy includes later work.
+- [x] G03 Create fresh dated private SQL + files including uploads, hidden config, plugins and theme. Verify checksums and restore to an offline clone with mail, external requests, analytics, scheduled events and webhooks disabled. Match table counts, sample media, published/draft state and admin access. Keep previous theme and ZIPs ready. Never assume the Phase 1 copy includes later work.
 - [ ] G04 PHP 8.2 upstream support ended 31 Dec 2026. Confirm actual runtime or documented vendor coverage. Test 8.4 on the clone first. With staging execution authorized, use only a proven editorlab folder override if required. Preserve the original local .htaccess contents including rewrite rules. Hostinger documents a folder handler but does not carry over PHP options/extensions. Check web Site Health again, not just CLI. Verify login, upload, REST, preview, feed, cron, no fatal errors. Restore only the saved folder configuration on failure. If isolation cannot be proved, stay local and ask Hostinger about scope.
 - [ ] G05 Confirm current access restrictions and noindex. Noindex does not restrict visitors. Preserve private draft authorization. Check that any staging access gate allows the legitimate cron path without exposing admin. No public debug logs. Confirm the previously visible staging credential was replaced privately before privileged sessions.
 - [ ] G06 Record a pass/fail table and package size limits. A failed host gate blocks deployment, not independent local work.
@@ -198,3 +198,14 @@ Recheck volatile versions, free quotas and actual plan limits at the relevant ga
 - work/private-4b/editorlab.sql and work/private-4b/files.tar match the two SHA-256 values in the preceding Hostinger checkpoint. Check existing hashes before downloading anything. Historical Downloads and work/editorlab.sql match each other but represent an earlier snapshot. A temporary authenticated staging download handler was removed and removal was verified.
 - Docker editorlab-4b-restore uses network none. Its local lab DB was restored from this SQL. Fresh extraction of files.tar with local-only config and PHP 8.4.29 booted WordPress 7.2 / Ipsum / MariaDB 12.3.4. All 19 tables passed CHECK TABLE, 1 published post and 4 drafts were counted, both attached media files existed and an existing administrator role passed capability checks. Actual password login remains a separate check. Hostinger lists a cron command targeting the staging WP cron endpoint. SSH status last reported disabled.
 - Next: reconcile live counts and outstanding G01/G02/G05 checks, including scope of quotas, private draft access and administrator credential rotation, then stage the folder-scoped PHP handler with independent rollback and verify via web Site Health. Local PHP compatibility evidence and backup restore are reusable. Phase 4B.0 remains in progress.
+
+### Phase 4B.0 • Staging web PHP and rollback
+
+| Check | Result |
+|---|---|
+| Local backup and restore (G03) | PASS. Previously verified SQL and TAR hashes still match. Isolated restore and staging both show one published post and four drafts. Two restored attachments resolve to files. Existing admin session works on staging. Password-based login to the clone was not tested. |
+| Scoped PHP and rollback (G04) | PASS for the web runtime and read-only smoke test. Site Health reported 8.2.37 → 8.4.29 → 8.2.37. The only host edit was the temporary PHP handler in editorlab/.htaccess. The full file listing matched its original after rollback. REST index, RSS, login page, editor list and media library returned 200 in all three states. Upload, fresh login and due schedule regression under PHP 8.4 remain open. |
+| Draft privacy and cron (G05) | All four staged drafts returned authenticated preview 200, anonymous preview 404 and anonymous REST 401 after rollback. Earlier connector evidence shows blog_public=0 and the staging cron entry. Password rotation has not been independently confirmed. |
+| Host limits (G01/G02/G06) | PHP memory, upload and POST each 1536M. Execution limit 360 seconds. Account quotas, worker limits, CDN behavior and recent error counts were not verified. Treat PHP numbers as upper bounds, not package acceptance. |
+
+The locally verified backup stays in work/private-4b. Use the hashes above when resuming on this machine. Remaining host gates apply to staging deployment. Independent local work can proceed under the next authorized phase. Final observed staging runtime after rollback is PHP 8.2.37.
